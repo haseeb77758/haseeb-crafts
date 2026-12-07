@@ -1005,3 +1005,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 :is(.btn,.btn-pill,.cbtn,.ft3-btn,.hd-cta,.hc-order-button,.hc-approved-try,.hc-what-actions a,.hc-what-chips a,.hc-sc-link-solid,.hc-sc-link-outline,.hc-launch-primary,.hc-btn,.btn-mini):active{transform:translateY(2px);box-shadow:0 1px 0 #123d2a66,inset 0 1px 3px #123d2a22}
 .btn:hover .btn-disc svg,.btn:focus-visible .btn-disc svg,.btn-pill:hover .btn-disc svg{transform:none!important}
 @media(prefers-reduced-motion:reduce){:is(.btn,.btn-pill,.cbtn,.ft3-btn,.hd-cta,.hc-order-button,.hc-approved-try,.hc-what-actions a,.hc-what-chips a,.hc-sc-link-solid,.hc-sc-link-outline,.hc-launch-primary,.hc-btn,.btn-mini){transition:none!important;transform:none!important}}
+
+/* Arrow-free decorative CTAs; keep functional carousel and menu controls. */
+.btn-disc:has(path[d="M7 17L17 7M8 7h9v9"]),.btn-disc:has(path[d="M4 12h16m-6-6 6 6-6 6"]),.hc-what-arrow,.hc-sc-card-next>span:has(svg),.btn-disc.hc-decorative-arrow{display:none!important}
+.btn:not(:has(.btn-disc:not(.hc-decorative-arrow):not(:has(path[d="M7 17L17 7M8 7h9v9"])):not(:has(path[d="M4 12h16m-6-6 6 6-6 6"])))),.btn-pill:not(:has(.btn-disc:not(.hc-decorative-arrow))){justify-content:center;padding-inline:22px}
+.hc-approved-panel .hc-order-button,.hc-what-actions a,.hc-sc-link-solid,.hc-sc-link-outline{justify-content:center}
