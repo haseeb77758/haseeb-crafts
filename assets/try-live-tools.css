@@ -59,3 +59,10 @@
 #hc-tools .hc-inline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #hc-tools .hc-summary{background:#f4fbf5;border:1px solid #d5e9da;padding:14px;border-radius:11px;font-size:12px;white-space:pre-wrap;word-break:break-word}
 @media(max-width:750px){#hc-tools{padding:14px}#hc-tools .hc-content{padding:14px}#hc-tools .hc-poster-wrap{grid-template-columns:1fr}#hc-tools .hc-tabs{margin-inline:-4px}}
+
+/* HC tactile button finish */
+:is(.btn,.btn-pill,.cbtn,.ft3-btn,.hd-cta,.hc-order-button,.hc-approved-try,.hc-what-actions a,.hc-what-chips a,.hc-sc-link-solid,.hc-sc-link-outline,.hc-launch-primary,.hc-btn,.btn-mini){box-shadow:0 3px 0 #123d2a66,0 7px 14px #123d2a20,inset 0 1px 0 #ffffff30;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+@media(hover:hover){:is(.btn,.btn-pill,.cbtn,.ft3-btn,.hd-cta,.hc-order-button,.hc-approved-try,.hc-what-actions a,.hc-what-chips a,.hc-sc-link-solid,.hc-sc-link-outline,.hc-launch-primary,.hc-btn,.btn-mini):hover{transform:translateY(-2px);box-shadow:0 5px 0 #123d2a66,0 10px 18px #123d2a25,inset 0 1px 0 #ffffff35}}
+:is(.btn,.btn-pill,.cbtn,.ft3-btn,.hd-cta,.hc-order-button,.hc-approved-try,.hc-what-actions a,.hc-what-chips a,.hc-sc-link-solid,.hc-sc-link-outline,.hc-launch-primary,.hc-btn,.btn-mini):active{transform:translateY(2px);box-shadow:0 1px 0 #123d2a66,inset 0 1px 3px #123d2a22}
+.btn:hover .btn-disc svg,.btn:focus-visible .btn-disc svg,.btn-pill:hover .btn-disc svg{transform:none!important}
+@media(prefers-reduced-motion:reduce){:is(.btn,.btn-pill,.cbtn,.ft3-btn,.hd-cta,.hc-order-button,.hc-approved-try,.hc-what-actions a,.hc-what-chips a,.hc-sc-link-solid,.hc-sc-link-outline,.hc-launch-primary,.hc-btn,.btn-mini){transition:none!important;transform:none!important}}
