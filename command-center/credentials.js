@@ -7,7 +7,7 @@ const codeOK=c=>typeof c==="string"&&/^WNO-[0-9]{4}-[A-F0-9]{32}$/.test(c);
 const verifyUrl=c=>"/certificate-verification/?code="+encodeURIComponent(c);
 async function api(path,body,session=token){
 const r=await fetch(base+path,{method:"POST",headers:{apikey:key,"Content-Type":"application/json",...(session?{Authorization:"Bearer "+session}:{})},body:JSON.stringify(body||{}),cache:"no-store"});
-if(!r.ok)throw Error(r.status===401?"Sign-in failed or session expired. Check your confirmed certificate account.":r.status===403?"Certificate administrator access denied.":"Certificate service request failed ("+r.status+").");
+if(!r.ok){const detail=await r.json().catch(()=>({}));const ec=detail.error_code||detail.code||"";if(path.startsWith("/auth/v1/token")){if(ec==="email_not_confirmed")throw Error("Certificate account email is not confirmed. Open Activate invited account / resend confirmation.");if(r.status===400||r.status===401||ec==="invalid_credentials")throw Error("Certificate sign-in failed. Use your separate confirmed WebNextOnline certificate account, or activate your invited account below.");}throw Error(r.status===401?"Certificate session expired. Connect again.":r.status===403?"Certificate administrator access denied.":"Certificate service request failed ("+r.status+").");}
 return r.status===204?null:r.json();}
 const rpc=(name,data={})=>{if(!token)throw Error("Connect your certificate account first.");return api("/rest/v1/rpc/"+name,data);};
 function fields(){return Object.fromEntries(new FormData(form))}
