@@ -1,16 +1,31 @@
-# HC Chatbot Studio — backend staging
+# HC Chatbot Studio — staging release
 
-Status: source only; not deployed. No existing client project was modified.
+Dedicated project: https://supabase.com/dashboard/project/tpcichuuhrefawkjroyk
+Production website remains unchanged. No paid generative AI API.
 
-1. Provision an independent Supabase project when a free slot or an approved paid plan is available.
-2. Apply schema.sql to that project, review grants, and test anonymous, regular authenticated, admin and jarvis_reader roles.
-3. Create admin and separate Jarvis reader identities via trusted Auth administration. Set hc_role in app_metadata (never user_metadata). Revoke access when no longer required.
-4. Configure a server-side lead intake endpoint with validation, explicit consent, CAPTCHA and rate limits before allowing customer submissions. Anonymous users have NO direct lead table privileges. Do not log chat text by default. Set retention and deletion policy before enabling lead intake.
-5. Use a publishable key in the website; never a service-role key. The Jarvis adapter requires an authenticated access token supplied by the trusted Jarvis session manager; token refresh and secure storage must be integrated on the Jarvis host.
-6. Public knowledge read is published-only; private leads are not available to anonymous or regular users. Jarvis adapter defaults to metadata only, with no write operations. The reader role is denied access to the private lead table and can only read the separate summary table. Verify this with actual JWTs before deployment.
-7. Test RLS, rate limiting, dashboard and real browser before merging the staging branch. This is not a live connection. No paid AI API required.
+## Provisioned
+- Initial schema and rate-limit migration are applied to the dedicated database.
+- Public published knowledge is readable; leads are private; Jarvis sees only lead summaries.
+- hc-lead-intake Edge Function is deployed, but intake fails closed until CAPTCHA configuration is provided.
+- Admin and lead page source is in this branch. No public sign-up UI.
 
-Jarvis integration sample:
-    recent_leads(access_token, days=1)
-    published_knowledge(access_token)
-The recent-leads result is capped and must not be described as an exact total. Do not send customer data to an external model without authorization.
+## Owner activation
+1. In the dedicated project's Authentication > Users, add or invite the confirmed HC administrator. Set a unique password privately; never put it in GitHub or chat.
+2. Once the owner has confirmed the identity, authorize the exact user UUID via a trusted SQL editor:
+   ```sql
+   update auth.users
+   set raw_app_meta_data = coalesce(raw_app_meta_data,'{}'::jsonb) || '{"hc_role":"admin"}'::jsonb
+   where id = '<CONFIRMED_ADMIN_UUID>'::uuid;
+   ```
+   The placeholder must be replaced with the actual verified UUID. Existing sessions must sign in again.
+3. For Jarvis, create a separate identity and assign hc_role = jarvis_reader via the same trusted process. Never share an admin session with Jarvis. The adapter accepts a short-lived access token from its trusted session manager; secure refresh-token storage and host integration remain required.
+4. Create a Cloudflare Turnstile widget for haseebcrafts.com and www.haseebcrafts.com. Store its secret ONLY in Supabase Edge Function secrets as HC_TURNSTILE_SECRET. Configure the public site key in config.js and enable leadIntakeEnabled only after testing.
+5. Set a customer data retention/deletion policy, review the privacy notice, then test real browser submissions, dashboard authentication and permissions before merging.
+6. The public website can use the local FAQ fallback if database requests fail. No visitor chat transcripts are stored. No service-role key belongs in browser or repo.
+
+## Tests completed
+- Database role simulation: admin vs normal authenticated vs Jarvis reader.
+- Three contact submissions accepted, fourth rejected within one hour; synthetic transaction rolled back.
+- Lead summary synchronization verified.
+- JavaScript syntax and mocked DOM checks for chatbot; endpoint mock checks for origin, method and missing configuration.
+- Actual signed JWTs, real network endpoint, browser and Jarvis desktop remain unverified. Do not claim production readiness.
