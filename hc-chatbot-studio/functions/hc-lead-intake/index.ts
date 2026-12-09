@@ -19,8 +19,9 @@ Deno.serve(async(req)=>{
   const proof=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret,response:captcha}),signal:AbortSignal.timeout(7000)});
   const result=await proof.json();
   if(!proof.ok||!result.success||!["haseebcrafts.com","www.haseebcrafts.com"].includes(result.hostname)||result.action!=="hc_lead")return out(403,{error:"Verification failed"});
-  const insert=await fetch(url+"/rest/v1/hc_leads",{method:"POST",headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,contact,service,brief,budget:budget||null,consent:true}),signal:AbortSignal.timeout(7000)});
+  const insert=await fetch(url+"/rest/v1/rpc/hc_submit_lead",{method:"POST",headers:{apikey:serviceKey,Authorization:"Bearer "+serviceKey,"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({p_name:name,p_contact:contact,p_service:service,p_brief:brief,p_budget:budget||null,p_consent:true}),signal:AbortSignal.timeout(7000)});
   if(!insert.ok)return out(503,{error:"Unable to save inquiry"});
+  if(await insert.json()!==true)return out(429,{error:"Intake limit reached. Try later or contact us."});
   return out(201,{ok:true});
  }catch{return out(400,{error:"Unable to process request"});}
 });
