@@ -30,4 +30,4 @@ def recent_leads(access_token, days=1, limit=50):
         raise ValueError("limit must be between 1 and 100")
     since = (datetime.now(timezone.utc)-timedelta(days=days)).isoformat()
     # Privacy minimization: do not fetch names, contact details or raw briefs by default.
-    return _get("hc_leads", {"select":"id,service,status,created_at","created_at":"gte."+since,"order":"created_at.desc","limit":limit}, access_token)
+    return _get("hc_lead_summary", {"select":"id,service,status,created_at","created_at":"gte."+since,"order":"created_at.desc","limit":limit}, access_token)
