@@ -7,7 +7,7 @@ Status: source only; not deployed. No existing client project was modified.
 3. Create admin and separate Jarvis reader identities via trusted Auth administration. Set hc_role in app_metadata (never user_metadata). Revoke access when no longer required.
 4. Configure a server-side lead intake endpoint with validation, explicit consent, CAPTCHA and rate limits before allowing customer submissions. Anonymous users have NO direct lead table privileges. Do not log chat text by default. Set retention and deletion policy before enabling lead intake.
 5. Use a publishable key in the website; never a service-role key. The Jarvis adapter requires an authenticated access token supplied by the trusted Jarvis session manager; token refresh and secure storage must be integrated on the Jarvis host.
-6. Public knowledge read is published-only; private leads are not available to anonymous or regular users. Jarvis adapter defaults to metadata only, with no write operations. The reader role has database-level read access to all lead columns; for production, replace this with a separate restricted view or RPC if column-level privacy is required.
+6. Public knowledge read is published-only; private leads are not available to anonymous or regular users. Jarvis adapter defaults to metadata only, with no write operations. The reader role is denied access to the private lead table and can only read the separate summary table. Verify this with actual JWTs before deployment.
 7. Test RLS, rate limiting, dashboard and real browser before merging the staging branch. This is not a live connection. No paid AI API required.
 
 Jarvis integration sample:
