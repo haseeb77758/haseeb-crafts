@@ -49,13 +49,13 @@ revoke all on public.hc_lead_summary from public,anon,authenticated;
 grant select,insert,update,delete on public.hc_lead_summary to authenticated,service_role;
 create policy hc_summary_read on public.hc_lead_summary for select to authenticated using((select auth.jwt()->'app_metadata'->>'hc_role') in ('admin','jarvis_reader'));
 create policy hc_summary_admin on public.hc_lead_summary for all to authenticated using((select auth.jwt()->'app_metadata'->>'hc_role')='admin') with check((select auth.jwt()->'app_metadata'->>'hc_role')='admin');
-create function public.hc_sync_lead_summary() returns trigger language plpgsql security invoker set search_path='' as $
+create function public.hc_sync_lead_summary() returns trigger language plpgsql security invoker set search_path='' as $hc_sync$
 begin
  insert into public.hc_lead_summary(id,service,status,created_at)
  values(new.id,new.service,new.status,new.created_at)
  on conflict(id) do update set service=excluded.service,status=excluded.status,created_at=excluded.created_at;
  return new;
-end; $;
+end; $hc_sync$;
 revoke execute on function public.hc_sync_lead_summary() from public,anon,authenticated;
 grant execute on function public.hc_sync_lead_summary() to service_role,authenticated;
 create trigger hc_summary_sync after insert or update on public.hc_leads for each row execute function public.hc_sync_lead_summary();
