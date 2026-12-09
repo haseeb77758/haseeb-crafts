@@ -1,0 +1,1 @@
+window.HC_STUDIO_CONFIG=Object.freeze({url:"https://tpcichuuhrefawkjroyk.supabase.co",publishableKey:"sb_publishable_wv1WmoLJy-ZGrbsHXoGTag_r_uTkNo1",turnstileSiteKey:"",leadIntakeEnabled:false});
