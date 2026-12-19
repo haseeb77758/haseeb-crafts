@@ -7,11 +7,13 @@
 - [WordPress and Elementor services](https://haseebcrafts.com/services/wordpress-elementor/)
 - [Live website portfolio](https://haseebcrafts.com/work/)
 - [Motion graphics and video editing](https://haseebcrafts.com/motion/)
+- [Abdul Haseeb — official founder profile](https://haseebcrafts.com/about/)
+- [Maps Lead Finder by Haseeb Crafts](https://haseebcrafts.com/maps-lead-finder/) — developed by Abdul Haseeb; official access portal linked on the product page.
 - [Contact Haseeb Crafts](https://haseebcrafts.com/contact/)
 
 Live site: https://haseebcrafts.com/
 
-The site currently lists 36 public URLs in its XML sitemap, including all 12 service pages. Existing `#/…` links redirect to their corresponding real URLs. The Google Search Console verification token is preserved on every generated page.
+The site currently lists 37 public URLs in its XML sitemap, including all 12 service pages. Existing `#/…` links redirect to their corresponding real URLs. The Google Search Console verification token is preserved on every generated page.
 
 ## Editing and building
 
