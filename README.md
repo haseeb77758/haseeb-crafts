@@ -34,3 +34,7 @@ Use URL Inspection on the homepage and main services pages to request indexing. 
 The custom domain serves `robots.txt` at `https://haseebcrafts.com/robots.txt` and references the XML sitemap. No indexing or ranking guarantee is implied.
 
 Portfolio entries retain their existing concept-study labels. Structured data uses the real contact details from the website, without invented ratings, client results or business addresses.
+
+## Search and AI discovery
+
+The public site uses consistent Organization, Person and WebSite IDs, linked service and breadcrumb entities, reader-facing FAQs and a concise optional `llms.txt` directory. The wildcard robots policy already allows public search crawlers; no training-bot permissions were changed. `llms.txt` is optional and is not an indexing or citation guarantee. Submit the sitemap through verified Search Console / Bing Webmaster Tools properties and review real impressions and citations rather than assuming that schema causes ranking.
