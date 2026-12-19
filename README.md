@@ -40,3 +40,6 @@ Portfolio entries retain their existing concept-study labels. Structured data us
 ## Search and AI discovery
 
 The public site uses consistent Organization, Person and WebSite IDs, linked service and breadcrumb entities, reader-facing FAQs and a concise optional `llms.txt` directory. The wildcard robots policy already allows public search crawlers; no training-bot permissions were changed. `llms.txt` is optional and is not an indexing or citation guarantee. Submit the sitemap through verified Search Console / Bing Webmaster Tools properties and review real impressions and citations rather than assuming that schema causes ranking.
+
+## Online studio and IndexNow
+Haseeb Crafts operates remotely; no customer-facing office or local Maps location is claimed. The public IndexNow verification file at `/ce59c02dedd86af822ba8a7c1c9a62d6.txt` supports notifying participating search engines of published content changes. Submit only changed, canonical URLs after deployment. A notification is not proof of indexing.
