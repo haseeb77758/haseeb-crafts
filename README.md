@@ -11,14 +11,15 @@
 
 Live site: https://haseebcrafts.com/
 
-The site is published as 22 static, independently crawlable pages. Existing `#/…` links redirect to their corresponding real URLs. The Google Search Console verification token is preserved on every generated page.
+The site currently lists 36 public URLs in its XML sitemap, including all 12 service pages. Existing `#/…` links redirect to their corresponding real URLs. The Google Search Console verification token is preserved on every generated page.
 
 ## Editing and building
 
 - Edit page content in `source/site.html` and shared presentation in `assets/site.css` / `assets/site.js`.
 - Edit SEO titles, descriptions, canonical origin or deployment prefix in `scripts/build_site.py`.
 - Install Python dependency: `python -m pip install lxml`.
-- Run `python scripts/build_site.py`, then `python scripts/check_site.py`.
+- The older generator and checker predate hand-edited homepage, blog and tool pages. Do not run them against production until those later changes have been reconciled with the source template.
+- Run `python scripts/check_seo_pages.py` to validate the current published pages and sitemap without overwriting them.
 - Commit the source **and generated HTML**. GitHub Pages serves the files directly; there is no server-side application.
 - Optional videos can be added to `videos/` as documented in `assets/site.js`. No missing video is represented as an existing published video.
 
@@ -30,6 +31,6 @@ https://haseebcrafts.com/sitemap.xml
 
 Use URL Inspection on the homepage and main services pages to request indexing. Adding the verification tag does not itself submit the sitemap or request indexing.
 
-`robots.txt` must be served at the host root (`https://haseeb77758.github.io/robots.txt`). A file inside this project directory would not control crawlers, so this repository does not pretend to configure host-wide crawling. No indexing or ranking guarantee is implied.
+The custom domain serves `robots.txt` at `https://haseebcrafts.com/robots.txt` and references the XML sitemap. No indexing or ranking guarantee is implied.
 
 Portfolio entries retain their existing concept-study labels. Structured data uses the real contact details from the website, without invented ratings, client results or business addresses.

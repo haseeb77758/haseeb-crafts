@@ -24,6 +24,12 @@ META={
  '/services/video-editing/':('Video Editing, Reels & Captions | Haseeb Crafts','Explore Haseeb Crafts video editing for reels, promos and social content, including pacing, motion titles, captions and a polished branded presentation.'),
  '/services/branding-identity/':('Brand Identity & Graphic Design | Haseeb Crafts','Create a consistent visual identity with Haseeb Crafts. Explore logo design, colour palettes, stationery, posters and graphic design for your brand.'),
  '/services/social-media-design/':('Social Media Design & Campaign Visuals | Haseeb Crafts','Explore Haseeb Crafts social media design: campaign creatives, post layouts, reel covers and reusable templates that keep your brand presentation consistent.'),
+ '/services/chrome-extensions/':("Custom Chrome Extension Development | Haseeb Crafts","Plan and build task-focused Chrome extensions, popup interfaces and browser workflows with Haseeb Crafts. Scope, permissions and testing agreed upfront."),
+ '/services/web-apps/':("Web App & Dashboard Development | Haseeb Crafts","Design web apps, admin dashboards and client portals with clear user flows, responsive interfaces and project-specific feature planning."),
+ '/services/ai-assistants/':("AI Chatbots & Agent Development | Haseeb Crafts","Explore custom AI assistant prototypes, chat interfaces and voice workflows, with agreed use cases, testing and model costs."),
+ '/services/desktop-software/':("Custom Desktop Software & Windows Tools | Haseeb Crafts","Plan Windows utilities and productivity software with task-focused interfaces, feature scoping and testing requirements."),
+ '/services/automation/':("Business Automation & Integrations | Haseeb Crafts","Connect business forms, spreadsheets, notifications and permitted integrations with a scoped workflow and clear testing plan."),
+ '/services/ecommerce/':("WooCommerce & E-commerce Website Design | Haseeb Crafts","Plan responsive storefronts, product pages, categories and WooCommerce shopping flows with pricing and payment requirements agreed upfront."),
  '404':('Page Not Found | Haseeb Crafts','This page could not be found. Explore Haseeb Crafts services, portfolio and contact information.')
 }
 
