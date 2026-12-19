@@ -1,5 +1,6 @@
 'use strict';
 const DASH='/command-center/';
+const crew=window.HC_DISTRICT_CREW??{};
 const embedded=window.parent!==window;
 if(embedded)document.documentElement.classList.add('is-embedded');
 else location.replace(DASH);
@@ -38,6 +39,10 @@ function show(s){
  selected=s;document.querySelectorAll('.station').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.station===s.id)));
  $('#terminal-tag').textContent='TERMINAL / '+s.code;
  $('#terminal-title').textContent=s.name;$('#terminal-description').textContent=s.body;
+ const guard=crew[s.id],person=$('#terminal-agent'),ask=$('#agent-brief');
+ person.hidden=!guard;ask.hidden=!guard;
+ if(guard){person.style.setProperty('--station-agent',guard.color);$('#terminal-monogram').textContent=guard.name.slice(0,2).toUpperCase();$('#terminal-agent-name').textContent=guard.name;$('#terminal-agent-role').textContent=guard.role;ask.textContent='Ask '+guard.name;}
+
  const a=$('#launch');a.href=DASH+'?view='+encodeURIComponent(s.id);if(embedded)a.removeAttribute('target');a.hidden=false;$('#login-note').hidden=false;
 }
 function choose(s){
@@ -47,15 +52,16 @@ function choose(s){
  const to=[];if(Math.abs(actor.y)>.85)to.push({x:actor.x,y:0});
  to.push({x:s.x,y:0},p);route=to;
 }
-function openStation(s){
+function openStation(s,brief=false){
  mark(s);
- if(embedded){window.parent.postMessage({type:'hc-district-open',station:s.id},location.origin);}
+ if(embedded){window.parent.postMessage({type:'hc-district-open',station:s.id,brief},location.origin);}
  else {location.href=DASH+'?view='+encodeURIComponent(s.id);}
 }
 function interact(){const s=nearby();if(s){show(s);openStation(s)}}
 function changeVehicle(){driving=!driving;toggle($('#drive'),driving);$('#drive').textContent=driving?'Walk':'Drive';}
-for(const s of stations){const b=document.createElement('button');b.type='button';b.className='station';b.dataset.station=s.id;b.style.setProperty('--station',s.tint);b.setAttribute('aria-pressed','false');const badge=document.createElement('span');badge.textContent=s.code;badge.setAttribute('aria-hidden','true');const label=document.createElement('span');label.textContent=s.name;b.append(badge,label);b.addEventListener('click',()=>choose(s));$('#station-list').append(b)}
+for(const s of stations){const b=document.createElement('button');b.type='button';b.className='station';b.dataset.station=s.id;b.style.setProperty('--station',s.tint);b.setAttribute('aria-pressed','false');const badge=document.createElement('span');badge.textContent=s.code;badge.setAttribute('aria-hidden','true');const label=document.createElement('span');label.className='station-description';const labelName=document.createElement('strong');labelName.textContent=s.name;label.append(labelName);if(crew[s.id]){const labelAgent=document.createElement('small');labelAgent.textContent=crew[s.id].name;label.append(labelAgent)}b.append(badge,label);b.addEventListener('click',()=>choose(s));$('#station-list').append(b)}
 $('#launch').addEventListener('click',e=>{if(selected){e.preventDefault();openStation(selected)}});
+$('#agent-brief').addEventListener('click',()=>{if(selected)openStation(selected,true)});
 $('#drive').addEventListener('click',changeVehicle);
 $('#interact').addEventListener('click',interact);
 const keymap={arrowup:'w',arrowdown:'s',arrowleft:'a',arrowright:'d',w:'w',s:'s',a:'a',d:'d'};
@@ -169,6 +175,7 @@ function paint(t){
   if(route.length&&activeRoute()){let p=P(actor.x,actor.y,.035);for(const a of route){const n=P(a.x,a.y,.035);line(p,n,'#baf8bf8b',1.4);p=n}}
   const objects=[...stations,{x:actor.x,y:actor.y,avatar:true}].sort((a,b)=>a.x+a.y-b.x-b.y);
   for(const s of objects)if(s.avatar)renderAvatar();else renderBuilding(s);
+  for(const s of stations){const a=approach(s),[x,y]=P(a.x+.22,a.y,.37);ctx.fillStyle=s.tint;ctx.fillRect(x-1.5,y-3,3,3);ctx.fillStyle='#283e36';ctx.fillRect(x-2.3,y,4.6,Math.max(3,scale*.13));}
   HIT=[];for(const s of stations)renderTag(s);
  }
  requestAnimationFrame(paint);

@@ -19,12 +19,13 @@
   frame=document.createElement('iframe');
   frame.title='Haseeb Crafts Command District';
   frame.setAttribute('referrerpolicy','same-origin');
-  frame.src='/command-center/district/?embedded=1';
+  frame.src='/command-center/district/?embedded=1&crew=1';
   mount.append(frame);
  }
  function change(next,{focus=false}={}){
   if(!signedIn())return;
   mode=next;
+  if(next!=='station')window.dispatchEvent(new Event('hc-district-agent-clear'));
   workspace.classList.toggle('cc-district-active',next!=='classic');
   workspace.classList.toggle('cc-district-show-city',next==='city');
   city.hidden=next!=='city';
@@ -35,30 +36,37 @@
   if(next==='station'&&focus){title.setAttribute('tabindex','-1');title.focus({preventScroll:true})}
   if(focus)bar.scrollIntoView({block:'start'});
  }
- function section(station){
+ function announceAgent(station,brief=false){window.dispatchEvent(new CustomEvent('hc-district-station',{detail:{station,brief}}));}
+ function section(station,brief=false){
   if(!signedIn()||!valid.has(station))return;
   const tab=legacy.querySelector('.sidebar [data-tab="'+station+'"]');
   if(!tab)return;
-  tab.click();change('station',{focus:true});
+  tab.click();change('station',{focus:true});announceAgent(station,brief);
  }
  function sync(){
   if(signedIn()){
    if(initialized)return;
    initialized=true;bar.hidden=false;
    change(valid.has(explicit)?'station':'city');
+   if(valid.has(explicit))announceAgent(explicit);
   } else {
    bar.hidden=true;city.hidden=true;initialized=false;workspace.classList.remove('cc-district-active','cc-district-show-city');
+   window.dispatchEvent(new Event('hc-district-agent-clear'));
    if(frame){frame.remove();frame=null}
   }
  }
  window.addEventListener('message',e=>{
   if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow||!signedIn()||mode!=='city')return;
-  if(e.data?.type==='hc-district-open'&&typeof e.data.station==='string')section(e.data.station);
+  if(e.data?.type==='hc-district-open'&&typeof e.data.station==='string')section(e.data.station,e.data.brief===true);
   if(e.data?.type==='hc-district-height'&&Number.isInteger(e.data.height)){
    const height=e.data.height;
    if(height===0)frame.style.removeProperty('height');
    else if(height>=500&&height<=1550)frame.style.height=(height+2)+'px';
   }
+ });
+ legacy.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go],[data-tab]'),station=b?.dataset.go??b?.dataset.tab;
+  if(mode==='station'&&signedIn()&&valid.has(station))announceAgent(station);
  });
  modeButton.addEventListener('click',()=>change(mode==='classic'?'city':'classic',{focus:true}));
  back.addEventListener('click',()=>change('city',{focus:true}));

@@ -1,0 +1,16 @@
+#district-agent-card[hidden],#district-agent-card [hidden]{display:none!important}
+#district-agent-card{--agent-tint:#9decc4;margin:.24rem 0 1rem;padding:clamp(.85rem,2vw,1.35rem);background:radial-gradient(ellipse at 4% 0,#245141,#122b22 54%,#0c231a);color:#eef8f1;border:1px solid #96dbb65b;border-left:3px solid var(--agent-tint);border-radius:.72rem;box-shadow:0 12px 26px #102c1a19}
+#district-agent-card .district-agent-top{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap}
+#district-agent-card .district-agent-person{display:flex;gap:.67rem;align-items:center}
+#district-agent-card #agent-badge{display:grid;place-items:center;min-width:2.8rem;height:2.8rem;border:1px solid var(--agent-tint);border-radius:.55rem;background:#0c291f;color:var(--agent-tint);font:800 .88rem ui-monospace,monospace;letter-spacing:.1em}
+#district-agent-card #agent-stage{display:block;color:var(--agent-tint);font:700 .64rem ui-monospace,monospace;letter-spacing:.14em}
+#district-agent-card #agent-name{color:#f0fff6;margin:.08rem 0;font:800 1.43rem/1.12 system-ui,sans-serif}
+#district-agent-card #agent-role{display:block;color:#ccded2;font-size:.78rem}
+#district-agent-card .district-agent-controls{display:flex;flex-wrap:wrap;gap:.4rem;margin-left:0}
+#district-agent-card button{padding:.63rem .73rem;min-height:41px;border:1px solid #96dcb466;background:#24483b;color:#f2fff7;border-radius:.34rem;font:700 .8rem/1.22 system-ui,sans-serif}
+#district-agent-card button:hover{background:#3c6c57}#district-agent-card #agent-run{color:#14291f;background:var(--agent-tint)}
+#district-agent-card #agent-result{margin-top:.75rem;padding:.68rem .8rem;background:#0d241b;border:1px solid #a2dbb540;border-radius:.43rem}
+#district-agent-card #agent-result h4{font-size:.92rem;color:#e7fbec;margin:.04rem 0 .35rem}
+#district-agent-card #agent-result ul{padding-left:1.1rem;margin:0;color:#d5e7db;font-size:.83rem;line-height:1.55}
+#district-agent-card .district-agent-help{font-size:.72rem;color:#c4d9cc;margin:.6rem 0 0}
+@media(max-width:650px){#district-agent-card .district-agent-top{align-items:flex-start}#district-agent-card button{padding:.49rem .62rem}}

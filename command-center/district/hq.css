@@ -11,3 +11,9 @@ body{overscroll-behavior:contain}
 .is-embedded canvas:focus-visible{outline:2px solid #90ffc9;outline-offset:-3px}
 @media(min-width:861px){.is-embedded .play{min-height:0;height:calc(100dvh - 116px)}.is-embedded .world{min-height:0}}
 @media(max-width:860px){.is-embedded .world{height:clamp(370px,113vw,580px)}}
+.roster-note{color:#a8cbbb;font:680 .68rem ui-monospace,monospace;letter-spacing:.07em;margin:-.38rem 0 -.24rem}
+.station .station-description{display:grid;gap:.15rem;min-width:0}.station-description strong{font-weight:700}.station-description small{color:#a3c2b2;font-size:.63rem}
+#terminal-agent{display:flex;align-items:center;gap:.45rem;margin:.36rem 0 .55rem;color:#ecfff5}#terminal-agent strong{font-size:.8rem}
+#terminal-agent small{margin:0!important;font-size:.65rem!important}#terminal-monogram{display:grid;place-items:center;min-width:1.85rem;height:1.85rem;border:1px solid var(--station-agent);border-radius:.33rem;color:var(--station-agent);font:750 .65rem ui-monospace,monospace}
+#agent-brief{width:100%;margin-top:.4rem;color:#bdf4d7;font-size:.78rem;font-weight:720}
+@media(min-width:861px){.station{min-height:3.08rem}}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A private, playable workspace for Haseeb Crafts."><meta name="theme-color" content="#0a1513"><title>Haseeb Crafts HQ · Operations District</title><link rel="stylesheet" href="hq.css"><script defer src="hq.js"></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A private, playable workspace for Haseeb Crafts."><meta name="theme-color" content="#0a1513"><title>Haseeb Crafts HQ · Operations District</title><link rel="stylesheet" href="hq.css?v=crew1"><script defer src="crew.js?v=1"></script><script defer src="hq.js?v=crew1"></script></head>
 <body><a class="skip" href="#stations">Skip game to stations</a><div class="shell">
 <header><div class="brand"><b>HC</b><div><strong>HASEEB CRAFTS</strong><span>OPERATIONS DISTRICT</span></div></div><div class="top-tools"><span class="dash">LIVE WORKSPACE</span><button id="brief" type="button">Briefing</button></div></header>
 <main><section class="play" aria-label="Playable operations district">
@@ -11,8 +11,8 @@
 </div>
 <aside class="dock" id="stations" tabindex="-1" aria-label="Operations stations">
 <div class="dock-head"><div><span class="eyebrow">DISTRICT DIRECTORY</span><h2>Stations</h2></div><button id="board-open" type="button">Mission board</button></div>
-<div class="station-list" id="station-list"></div>
-<div class="terminal" aria-live="polite"><div class="eyebrow" id="terminal-tag">TERMINAL</div><h3 id="terminal-title">Select a station</h3><p id="terminal-description">Choose a station from the list or tap a building in the city.</p><a id="launch" class="launch" hidden target="_blank" rel="noopener noreferrer">Enter station</a><small id="login-note" hidden>Opens the real station inside your signed-in dashboard.</small></div>
+<div class="roster-note">10 stations · 10 assigned agents</div><div class="station-list" id="station-list"></div>
+<div class="terminal" aria-live="polite"><div class="eyebrow" id="terminal-tag">TERMINAL</div><h3 id="terminal-title">Select a station</h3><div id="terminal-agent" hidden><span id="terminal-monogram" aria-hidden="true"></span><div><strong id="terminal-agent-name"></strong><small id="terminal-agent-role"></small></div></div><p id="terminal-description">Choose a station from the list or tap a building in the city.</p><a id="launch" class="launch" hidden target="_blank" rel="noopener noreferrer">Enter station</a><button id="agent-brief" type="button" hidden>Ask agent</button><small id="login-note" hidden>Opens the real station inside your signed-in dashboard.</small></div>
 </aside>
 </section></main>
 <footer><span>ADMIN WORKSPACE</span><span>HASEEB CRAFTS / HQ</span></footer>
