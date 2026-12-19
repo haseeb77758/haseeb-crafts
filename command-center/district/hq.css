@@ -17,3 +17,5 @@ body{overscroll-behavior:contain}
 #terminal-agent small{margin:0!important;font-size:.65rem!important}#terminal-monogram{display:grid;place-items:center;min-width:1.85rem;height:1.85rem;border:1px solid var(--station-agent);border-radius:.33rem;color:var(--station-agent);font:750 .65rem ui-monospace,monospace}
 #agent-brief{width:100%;margin-top:.4rem;color:#bdf4d7;font-size:.78rem;font-weight:720}
 @media(min-width:861px){.station{min-height:3.08rem}}
+#district-jarvis{background:#aaf7d2;border-color:#bbffdd;color:#0b261b;font-weight:800;font-size:.8rem}
+@media(max-width:500px){#district-jarvis{font-size:.64rem;padding:.4rem .47rem}.top-tools .dash{display:none}}

@@ -1,0 +1,42 @@
+#cc-district-bar #cc-jarvis-button{color:#061d17;background:#a6f6d1;border-color:#b4ffe0}
+#jarvis-desk{width:min(660px,calc(100% - 1.25rem));max-height:calc(100dvh - 1.25rem);margin:auto;position:fixed;padding:clamp(.9rem,3vw,1.45rem);background:radial-gradient(ellipse at 7% 0,#264e3d,#0e251d 43%,#10221d);border:1px solid #92deb683;border-radius:1rem;color:#effff6;box-shadow:0 30px 95px #00110c93;overflow-y:auto;box-sizing:border-box}
+#jarvis-desk::backdrop{background:#04130ee0}
+#jarvis-desk *{box-sizing:border-box}
+#jarvis-desk [hidden]{display:none!important}
+#jarvis-desk .jarvis-top{display:flex;align-items:center;gap:.75rem;margin-bottom:.85rem}
+#jarvis-desk .jarvis-top form{margin-left:auto;align-self:flex-start}
+#jarvis-desk .jarvis-top h2{margin:.08rem 0;font-size:clamp(1.6rem,5vw,2.45rem);line-height:1;color:#f0fff6;letter-spacing:-.045em}
+#jarvis-desk .jarvis-top p{margin:.25rem 0 0;color:#c6e7d5}
+#jarvis-desk .jarvis-caption{color:#b1ebcb;font:750 .66rem ui-monospace,monospace;letter-spacing:.13em}
+#jarvis-orb{position:relative;isolation:isolate;display:grid;place-items:center;width:3.55rem;height:3.55rem;flex:none;border-radius:50%;border:1px solid #a1ffd2a2;background:radial-gradient(#abffd6,#39a984 22%,#133b30 60%,#071d15);box-shadow:0 0 34px #70ffc83b}
+#jarvis-orb::before,#jarvis-orb::after{content:"";position:absolute;inset:.3rem;border:1px solid #b3ffe376;border-radius:50%}
+#jarvis-orb::after{inset:.54rem;border-style:dashed;transform:rotate(22deg)}
+#jarvis-orb b{font:850 .73rem ui-monospace,monospace;letter-spacing:.1em;color:#fff;text-shadow:0 1px 8px #002c20}
+#jarvis-orb.listening,#jarvis-orb.talking{box-shadow:0 0 36px #7bffca99}
+#jarvis-orb.listening::after,#jarvis-orb.talking::after{animation:jarvisSweep 2.5s linear infinite}
+@keyframes jarvisSweep{to{transform:rotate(382deg)}}
+#jarvis-desk #jarvis-reply{min-height:2.95rem;padding:.65rem .72rem;margin:.65rem 0;background:#0c2018;border:1px solid #a0eac546;border-left:3px solid #a2f0c8;border-radius:.48rem;color:#edfff6;font-size:.9rem;line-height:1.45;unicode-bidi:plaintext}
+#jarvis-desk .jarvis-line,#jarvis-desk .jarvis-options,#jarvis-desk .jarvis-queue-label{display:flex;align-items:center;gap:.42rem;flex-wrap:wrap}
+#jarvis-desk .jarvis-line{align-items:stretch}
+#jarvis-desk label{color:#d9f3e3;font-size:.8rem;margin:.35rem 0}
+#jarvis-desk input:not([type=checkbox]),#jarvis-desk select{border:1px solid #a0e6c272;background:#0b2018;color:#f0fff6;border-radius:.42rem;font:inherit;padding:.58rem .64rem}
+#jarvis-desk #jarvis-command{min-width:140px;flex:1;direction:auto}
+#jarvis-desk #jarvis-command::placeholder{color:#a9c6b4}
+#jarvis-desk input[type=checkbox]{width:auto;margin:0 .22rem 0 0;accent-color:#9ef0c7}
+#jarvis-desk button{color:#effff4;background:#204537;border:1px solid #9cdbba54;border-radius:.42rem;padding:.55rem .66rem;font:740 .78rem/1.17 system-ui,sans-serif;min-height:39px}
+#jarvis-desk button:hover{background:#35694e}
+#jarvis-desk button:disabled{opacity:.45}
+#jarvis-desk #jarvis-run,#jarvis-desk #jarvis-next{background:#a2efc7;color:#092218}
+#jarvis-desk #jarvis-privacy{font-size:.69rem;color:#b1d0bd;margin:.36rem 0 .62rem}
+#jarvis-roster{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.37rem}
+#jarvis-desk #jarvis-roster button{text-align:left;background:#0d241c;color:#f0fff6;border-color:#91cbaf4a;min-width:0;padding:.48rem}
+#jarvis-roster button strong,#jarvis-roster button small{display:block}
+#jarvis-roster button strong{color:var(--crew-color);font-size:.82rem}
+#jarvis-roster button small{font-size:.64rem;line-height:1.25;color:#bfd9ca;margin:.13rem 0 0}
+#jarvis-desk .jarvis-roster-title{display:flex;justify-content:space-between;align-items:center;gap:.45rem;padding:.48rem 0;border-top:1px solid #8dd8b044}
+#jarvis-desk .jarvis-roster-title h3{color:#ecfff4;font-size:1rem;margin:.18rem 0}
+#jarvis-desk #jarvis-queue-wrap{margin:.55rem 0;padding:.52rem;background:#0c2318;border-radius:.5rem}
+#jarvis-queue{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:.4rem 0 0;padding:0;color:#d2ebdb;font-size:.72rem}
+#jarvis-queue li{border:1px solid #9af6c248;padding:.18rem .38rem;border-radius:.25rem}
+@media(max-width:520px){#jarvis-roster{grid-template-columns:repeat(3,minmax(0,1fr))}#jarvis-desk .jarvis-top p{font-size:.76rem}#jarvis-orb{width:2.75rem;height:2.75rem}#jarvis-desk button{min-height:35px}#cc-district-bar #cc-jarvis-button{padding:.4rem .35rem}}
+@media(prefers-reduced-motion:reduce){#jarvis-orb::after{animation:none!important}}

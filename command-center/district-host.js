@@ -19,7 +19,7 @@
   frame=document.createElement('iframe');
   frame.title='Haseeb Crafts Command District';
   frame.setAttribute('referrerpolicy','same-origin');
-  frame.src='/command-center/district/?embedded=1&crew=1';
+  frame.src='/command-center/district/?embedded=1&crew=1&jarvis=1';
   mount.append(frame);
  }
  function change(next,{focus=false}={}){
@@ -57,6 +57,7 @@
  }
  window.addEventListener('message',e=>{
   if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow||!signedIn()||mode!=='city')return;
+  if(e.data?.type==='hc-district-jarvis')window.dispatchEvent(new Event('hc-district-jarvis'));
   if(e.data?.type==='hc-district-open'&&typeof e.data.station==='string')section(e.data.station,e.data.brief===true);
   if(e.data?.type==='hc-district-height'&&Number.isInteger(e.data.height)){
    const height=e.data.height;
@@ -68,6 +69,8 @@
   const b=e.target.closest('[data-go],[data-tab]'),station=b?.dataset.go??b?.dataset.tab;
   if(mode==='station'&&signedIn()&&valid.has(station))announceAgent(station);
  });
+ window.addEventListener('hc-jarvis-route',e=>{if(signedIn()&&valid.has(e.detail?.station))section(e.detail.station,e.detail.brief===true)});
+ window.addEventListener('hc-jarvis-city',()=>{if(signedIn())change('city',{focus:true})});
  modeButton.addEventListener('click',()=>change(mode==='classic'?'city':'classic',{focus:true}));
  back.addEventListener('click',()=>change('city',{focus:true}));
  logout.addEventListener('click',()=>{if(signedIn())document.getElementById('logout')?.click()});

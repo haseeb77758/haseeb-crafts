@@ -57,7 +57,16 @@
  function clear(){active=null;card.hidden=true;fields.result.hidden=true;fields.result.replaceChildren()}
  function signedIn(){return !workspace.hidden&&login.hidden}
  function render(title,items){fields.result.replaceChildren(el('h4',title));const ul=el('ul');for(const value of items)ul.append(el('li',value));fields.result.append(ul);fields.result.hidden=false;}
- function run(checklist=false){if(!active||card.hidden||!signedIn())return;const agent=crew[active];const result=checklist?['Review checklist',agent.checks]:summary[active]();render(...result);}
+ function run(checklist=false){
+  if(!active||card.hidden||!signedIn())return;
+  const agent=crew[active];
+  const result=checklist?['Review checklist',agent.checks]:summary[active]();render(...result);
+  if(!checklist){
+   const pattern={overview:/^Enquiries loaded: (\d+)$/,combined:/^Visible after filters: (\d+)$/,gallery:/^References shown: (\d+)$/,extensions:/^Requests loaded: (\d+)$/,leads:/^Recent enquiries loaded: (\d+)$/,chatbot:/^Quick replies: (\d+) \(expected: 1–6\)$/,seo:/^External resource links saved in this panel: (\d+)$/,knowledge:/^Entries currently loaded: (\d+)$/,webnext:/^Links to the WebNextOnline site in this panel: (\d+)$/,credentials:/^Quick verification matches currently shown: (\d+)$/}[active];
+   const m=result[1].map(line=>line.match(pattern)).find(Boolean);
+   window.dispatchEvent(new CustomEvent('hc-district-brief-ready',{detail:{station:active,count:m?Number(m[1]):null}}));
+  }
+ }
  window.addEventListener('hc-district-station',e=>{
   if(!signedIn()||!allowed(e.detail?.station))return;
   const id=e.detail.station,a=crew[id];active=id;card.style.setProperty('--agent-tint',a.color);

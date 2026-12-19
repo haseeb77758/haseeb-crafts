@@ -72,6 +72,7 @@ canvas.addEventListener('pointerup',e=>{const r=canvas.getBoundingClientRect(),x
 const toggle=(el,val)=>el.setAttribute('aria-pressed',String(val));
 $('#mode').addEventListener('click',()=>{night=!night;set('night',night);toggle($('#mode'),night);$('#mode').textContent=night?'Night mode':'Day mode'});
 $('#fx').addEventListener('click',()=>{fx=!fx;set('effects',fx);toggle($('#fx'),fx)});toggle($('#mode'),night);toggle($('#fx'),fx);$('#mode').textContent=night?'Night mode':'Day mode';
+$('#district-jarvis').addEventListener('click',()=>{if(embedded)window.parent.postMessage({type:'hc-district-jarvis'},location.origin)});
 $('#brief').addEventListener('click',()=>$('#help').showModal());$('#board-open').addEventListener('click',()=>$('#board').showModal());
 function renderTasks(){const list=$('#mission-list');list.replaceChildren();if(!tasks.length){const p=document.createElement('p');p.textContent='No missions yet.';list.append(p)}
  for(const t of tasks){const el=document.createElement('div');el.className='mission';const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!t.done;label.append(c,document.createTextNode(t.text));c.addEventListener('change',()=>{t.done=c.checked;set('missions',tasks)});
