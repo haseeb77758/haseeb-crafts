@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A private, playable workspace for Haseeb Crafts."><meta name="theme-color" content="#0a1513"><title>Haseeb Crafts HQ · Operations District</title><link rel="stylesheet" href="hq.css"><script defer src="hq.js"></script></head>
+<body><a class="skip" href="#stations">Skip game to stations</a><div class="shell">
+<header><div class="brand"><b>HC</b><div><strong>HASEEB CRAFTS</strong><span>OPERATIONS DISTRICT</span></div></div><div class="top-tools"><span class="dash">LIVE WORKSPACE</span><button id="brief" type="button">Briefing</button></div></header>
+<main><section class="play" aria-label="Playable operations district">
+<div class="world"><canvas id="world" tabindex="0" role="img" aria-label="Isometric city map with ten Command Center stations"></canvas>
+<div class="intro"><div class="tag"><i></i> PRIVATE WORKSPACE</div><h1>Command<br>District<span>.</span></h1><p>Walk the city. Open your real work.</p></div>
+<div class="hud"><span>DISTRICT PROGRESS</span><strong id="progress">0 / 10</strong><div><i id="progress-bar"></i></div><small id="objective">Visit a station to start</small></div>
+<div class="mode"><button id="drive" type="button" aria-pressed="false">Drive</button><button id="mode" type="button" aria-pressed="true">Night mode</button><button id="fx" type="button" aria-pressed="true">Effects</button></div>
+<div class="movement" aria-label="Movement controls"><button data-move="w" type="button" aria-label="Move up">↑</button><button data-move="a" type="button" aria-label="Move left">←</button><button data-move="s" type="button" aria-label="Move down">↓</button><button data-move="d" type="button" aria-label="Move right">→</button></div>
+<div class="world-bottom"><div class="keys"><kbd>W A S D</kbd> Move <kbd>E</kbd> Interact <kbd>V</kbd> Vehicle</div><button id="interact" disabled type="button">Interact</button></div>
+</div>
+<aside class="dock" id="stations" tabindex="-1" aria-label="Operations stations">
+<div class="dock-head"><div><span class="eyebrow">DISTRICT DIRECTORY</span><h2>Stations</h2></div><button id="board-open" type="button">Mission board</button></div>
+<div class="station-list" id="station-list"></div>
+<div class="terminal" aria-live="polite"><div class="eyebrow" id="terminal-tag">TERMINAL</div><h3 id="terminal-title">Select a station</h3><p id="terminal-description">Choose a station from the list or tap a building in the city.</p><a id="launch" class="launch" hidden target="_blank" rel="noopener noreferrer">Enter station</a><small id="login-note" hidden>Opens the real station inside your signed-in dashboard.</small></div>
+</aside>
+</section></main>
+<footer><span>ADMIN WORKSPACE</span><span>HASEEB CRAFTS / HQ</span></footer>
+</div>
+<dialog id="board"><div class="dialog-top"><div><span class="eyebrow">LOCAL WORK LOG</span><h2>Mission board</h2></div><form method="dialog"><button aria-label="Close mission board">×</button></form></div><p>Plan your next moves. Missions are saved only in this browser and do not change dashboard records.</p><form id="mission-form"><label for="mission">Add a mission</label><div class="form-line"><input id="mission" required maxlength="92" placeholder="e.g. Review this week’s leads"><button type="submit">Add</button></div></form><div id="mission-list"></div></dialog>
+<dialog id="help"><div class="dialog-top"><div><span class="eyebrow">OPERATIONS BRIEFING</span><h2>Explore the district</h2></div><form method="dialog"><button aria-label="Close briefing">×</button></form></div><ol><li>Use WASD, arrow keys or the touch controls. Press V or Drive to hop into the city vehicle.</li><li>Tap a building or choose a station to walk there automatically.</li><li>Press E or Interact when nearby. Open the real module from its station panel without leaving this page.</li></ol><p>Gameplay and your mission log don’t modify live records. Dashboard actions remain behind its own sign-in.</p></dialog>
+<noscript>This game needs JavaScript. <a href="https://haseebcrafts.com/command-center/">Open the Command Center directly.</a></noscript>
+</body></html>

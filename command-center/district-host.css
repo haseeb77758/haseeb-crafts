@@ -1,0 +1,22 @@
+#cc-district-bar[hidden],#cc-district-view[hidden],#cc-district-back[hidden]{display:none!important}
+#cc-district-bar{display:flex;justify-content:space-between;align-items:center;gap:.65rem;margin:.55rem 0 .75rem;padding:.72rem .85rem;border:1px solid #9decc44a;border-radius:.8rem;background:linear-gradient(100deg,#0e291f,#17362d);color:#e8f8ef;scroll-margin:12px}
+.cc-district-identity,.cc-district-actions{display:flex;align-items:center;gap:.56rem}
+.cc-district-mark{display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;color:#baffdb;border:1px solid #afffca72;border-radius:.5rem;font-weight:900}
+.cc-district-identity strong,.cc-district-identity small{display:block;line-height:1.2}
+.cc-district-identity strong{font-size:.81rem;letter-spacing:.095em}
+.cc-district-identity small{color:#b6d7c6;font-size:.68rem;margin-top:.18rem}
+#cc-district-bar button{white-space:nowrap;font:700 .76rem/1.15 system-ui,sans-serif;background:#1e4435;color:#e6faed;border:1px solid #b7f5d758;border-radius:.42rem;padding:.62rem .7rem;min-height:38px}
+#cc-district-bar button:hover{background:#327653}
+#cc-district-bar #cc-district-back{background:#baffd8;color:#122d22}
+#workspace.cc-district-active>.cc-white-hero,#workspace.cc-district-active>.shell>.sidebar{display:none!important}
+#workspace.cc-district-active>.shell{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+#workspace.cc-district-active>.shell>.content{width:100%;min-width:0}
+#workspace.cc-district-show-city>.shell{display:none!important}
+#cc-district-view{margin:0 -1px;width:calc(100% + 2px);background:#0a1b15;border-radius:.65rem;overflow:hidden}
+#cc-district-view iframe{display:block;width:100%;height:clamp(650px,calc(100dvh - 128px),925px);border:0;background:#0a1b15}
+#workspace.cc-district-active #cc-district-signout{display:inline-block}
+#workspace:not(.cc-district-active) #cc-district-signout{display:none}
+@media(max-width:630px){#cc-district-bar{padding:.53rem;gap:.3rem}.cc-district-identity,.cc-district-actions{gap:.3rem}.cc-district-mark{display:none}.cc-district-identity strong{font-size:.65rem;letter-spacing:.055em}.cc-district-identity small{font-size:.56rem}#cc-district-bar button{min-height:34px;font-size:.61rem;padding:.41rem .34rem}#cc-district-view iframe{height:calc(100dvh - 128px);min-height:530px}}
+body:has(#workspace.cc-district-show-city){background:#091610!important}
+#cc-district-view{padding:0!important;border:0!important;box-shadow:none!important}
+@media(max-width:860px){#cc-district-view iframe{min-height:530px}}
