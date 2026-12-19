@@ -1,0 +1,36 @@
+# Haseeb Crafts
+
+> Haseeb Crafts is an independent creative studio in Pakistan led by Abdul Haseeb, a web developer and motion designer. Its official website is https://haseebcrafts.com/.
+
+Use the linked public pages for current service scope, portfolio context and contact information. The portfolio distinguishes original website links from design concepts; motion demonstrations are not finished-client-video claims. Pricing and timing are agreed per project.
+
+## About and contact
+- [Official website](https://haseebcrafts.com/)
+- [Abdul Haseeb and Haseeb Crafts](https://haseebcrafts.com/about/)
+- [Project inquiries](https://haseebcrafts.com/contact/)
+- [Frequently asked questions](https://haseebcrafts.com/faqs/)
+
+## Services
+- [Website Development](https://haseebcrafts.com/services/website-development/)
+- [WordPress & Elementor](https://haseebcrafts.com/services/wordpress-elementor/)
+- [Motion Graphics](https://haseebcrafts.com/services/motion-graphics/)
+- [Video Editing](https://haseebcrafts.com/services/video-editing/)
+- [Branding & Identity](https://haseebcrafts.com/services/branding-identity/)
+- [Social Media Design](https://haseebcrafts.com/services/social-media-design/)
+- [Chrome Extensions](https://haseebcrafts.com/services/chrome-extensions/)
+- [Web Apps & Dashboards](https://haseebcrafts.com/services/web-apps/)
+- [AI Chatbots & Agents](https://haseebcrafts.com/services/ai-assistants/)
+- [Desktop Software](https://haseebcrafts.com/services/desktop-software/)
+- [Automation & Integrations](https://haseebcrafts.com/services/automation/)
+- [E-commerce & WooCommerce](https://haseebcrafts.com/services/ecommerce/)
+
+## Work and tools
+- [Website portfolio](https://haseebcrafts.com/work/)
+- [Motion design demonstrations](https://haseebcrafts.com/motion/)
+- [Haseeb Extensions and Maps Lead Finder](https://haseebcrafts.com/haseeb-extensions/)
+- [Try It Live](https://haseebcrafts.com/try-it-live/)
+- [Website and design guides](https://haseebcrafts.com/blog/)
+- [Public website repository](https://github.com/haseeb77758/haseeb-crafts)
+
+## Discovery
+- [XML sitemap](https://haseebcrafts.com/sitemap.xml)
