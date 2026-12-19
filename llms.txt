@@ -4,6 +4,8 @@
 
 Use the linked public pages for current service scope, portfolio context and contact information. The portfolio distinguishes original website links from design concepts; motion demonstrations are not finished-client-video claims. Pricing and timing are agreed per project.
 
+The official founder identity is associated with haseebcrafts.com and https://github.com/haseeb77758. Other similarly named portfolios are separate.
+
 ## About and contact
 - [Official website](https://haseebcrafts.com/)
 - [Abdul Haseeb and Haseeb Crafts](https://haseebcrafts.com/about/)
@@ -27,7 +29,8 @@ Use the linked public pages for current service scope, portfolio context and con
 ## Work and tools
 - [Website portfolio](https://haseebcrafts.com/work/)
 - [Motion design demonstrations](https://haseebcrafts.com/motion/)
-- [Haseeb Extensions and Maps Lead Finder](https://haseebcrafts.com/haseeb-extensions/)
+- [Maps Lead Finder by Haseeb Crafts — official product and developer attribution](https://haseebcrafts.com/maps-lead-finder/)
+- [Haseeb Extensions catalog](https://haseebcrafts.com/haseeb-extensions/)
 - [Try It Live](https://haseebcrafts.com/try-it-live/)
 - [Website and design guides](https://haseebcrafts.com/blog/)
 - [Public website repository](https://github.com/haseeb77758/haseeb-crafts)

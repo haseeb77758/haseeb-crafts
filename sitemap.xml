@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://haseebcrafts.com/</loc></url>
-  <url><loc>https://haseebcrafts.com/about/</loc></url>
+  <url><loc>https://haseebcrafts.com/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://haseebcrafts.com/about/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://haseebcrafts.com/contact/</loc></url>
-  <url><loc>https://haseebcrafts.com/faqs/</loc></url>
-  <url><loc>https://haseebcrafts.com/haseeb-extensions/</loc></url>
+  <url><loc>https://haseebcrafts.com/faqs/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://haseebcrafts.com/haseeb-extensions/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://haseebcrafts.com/motion/</loc></url>
   <url><loc>https://haseebcrafts.com/privacy-policy/</loc></url>
   <url><loc>https://haseebcrafts.com/services/</loc></url>
@@ -30,10 +30,11 @@
   <url><loc>https://haseebcrafts.com/blog/preview-website-brand-colours-fonts/</loc></url>
   <url><loc>https://haseebcrafts.com/blog/homepage-section-order/</loc><lastmod>2026-12-07</lastmod></url>
   <url><loc>https://haseebcrafts.com/blog/website-budget-before-quote/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://haseebcrafts.com/services/chrome-extensions/</loc></url>
+  <url><loc>https://haseebcrafts.com/services/chrome-extensions/</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://haseebcrafts.com/services/web-apps/</loc></url>
   <url><loc>https://haseebcrafts.com/services/ai-assistants/</loc></url>
   <url><loc>https://haseebcrafts.com/services/desktop-software/</loc></url>
   <url><loc>https://haseebcrafts.com/services/automation/</loc></url>
   <url><loc>https://haseebcrafts.com/services/ecommerce/</loc></url>
+  <url><loc>https://haseebcrafts.com/maps-lead-finder/</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>
