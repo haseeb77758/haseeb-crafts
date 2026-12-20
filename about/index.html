@@ -44,6 +44,32 @@
 @media(max-width:820px){#studio-profile .hc-founder-panel{grid-template-columns:1fr}#studio-profile .hc-founder-grid{grid-template-columns:1fr}#studio-profile .hc-founder-footer{align-items:flex-start;flex-direction:column}#studio-profile .hc-founder-footer nav{justify-content:flex-start}}
 @media(max-width:420px){#studio-profile .hc-founder-panel{padding:22px;border-radius:20px}#studio-profile .hc-founder-identity{padding:20px}#studio-profile .hc-founder-projects{grid-template-columns:1fr}#studio-profile .hc-founder-action{width:100%;text-align:center}}
 @media(prefers-reduced-motion:reduce){#studio-profile a{transition:none}}
+</style><style id="hc-founder-visual-cards">
+#studio-profile .hc-founder-grid{gap:22px;align-items:stretch}
+#studio-profile .hc-founder-card{padding:clamp(20px,3vw,34px);border-radius:24px}
+#studio-profile .hc-founder-card-head h3{font-size:clamp(1.4rem,2.3vw,1.85rem);line-height:1.2;margin-bottom:9px;letter-spacing:-.04em}
+#studio-profile .hc-founder-card-head p{margin-bottom:22px;font-size:.94rem;line-height:1.6}
+#studio-profile .hc-founder-services{gap:12px;margin:0 0 24px}
+#studio-profile .hc-founder-services li{display:grid;grid-template-columns:minmax(88px,29%) minmax(0,1fr);align-items:center;gap:16px;border:1px solid #dce7da;background:#f5f8f3;border-radius:16px;overflow:hidden;min-height:110px;padding:9px 14px 9px 9px}
+#studio-profile .hc-founder-services li img{display:block;width:100%;height:100%;min-height:86px;max-height:116px;aspect-ratio:1.18;object-fit:cover;border-radius:10px}
+#studio-profile .hc-founder-services strong{font-size:1.04rem;line-height:1.3;margin:0 0 6px}
+#studio-profile .hc-founder-services span{font-size:.88rem;line-height:1.5;margin:0;color:#4b6355}
+#studio-profile .hc-founder-projects{gap:12px;margin-bottom:24px}
+#studio-profile .hc-founder-projects a{display:flex;flex-direction:column;border-radius:16px;padding:0;overflow:hidden;background:#f7faf6;border:1px solid #dce8da}
+#studio-profile .hc-founder-project-media{display:block;aspect-ratio:16/10;overflow:hidden;background:#e1eadc}
+#studio-profile .hc-founder-project-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .3s ease}
+#studio-profile .hc-founder-project-media img[hidden]{display:none}
+#studio-profile .hc-founder-travel{background:#12382b url('/assets/4a51dfea7137706d.jpg') center/cover no-repeat}
+#studio-profile .hc-founder-packaging{background:linear-gradient(135deg,#173c2b,#46705b)}
+#studio-profile .hc-founder-project-copy{padding:13px 14px;min-height:70px}
+#studio-profile .hc-founder-projects strong{font-size:1rem;line-height:1.3;overflow-wrap:anywhere}
+#studio-profile .hc-founder-projects span{color:#4c6756;font-size:.82rem;line-height:1.4;margin-top:5px}
+#studio-profile .hc-founder-link{display:flex;justify-content:center;align-items:center;min-height:48px;padding:12px 18px;align-self:stretch;border-radius:11px;background:#214e38;color:#f5fff1;text-decoration:none;font-size:.93rem;line-height:1.3;text-align:center}
+@media(hover:hover){#studio-profile .hc-founder-projects a:hover{border-color:#87aa80;background:#edf5e9}#studio-profile .hc-founder-projects a:hover img{transform:scale(1.04)}#studio-profile .hc-founder-link:hover{background:#163b29;color:#fff}}
+@media(max-width:820px){#studio-profile .hc-founder-card{padding:24px}}
+@media(max-width:480px){#studio-profile .hc-founder-card{padding:19px;border-radius:19px}#studio-profile .hc-founder-card-head h3{font-size:1.4rem}#studio-profile .hc-founder-card-head p{font-size:.88rem;margin-bottom:16px}#studio-profile .hc-founder-services li{grid-template-columns:76px minmax(0,1fr);min-height:0;gap:11px;padding:8px 10px 8px 8px}#studio-profile .hc-founder-services li img{min-height:76px;max-height:110px}#studio-profile .hc-founder-services strong{font-size:.94rem}#studio-profile .hc-founder-services span{font-size:.8rem}#studio-profile .hc-founder-projects{grid-template-columns:1fr;gap:10px}#studio-profile .hc-founder-projects a{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:stretch}#studio-profile .hc-founder-project-media{aspect-ratio:auto;height:100%;min-height:82px}#studio-profile .hc-founder-project-copy{padding:13px 10px;min-height:82px;display:flex;flex-direction:column;justify-content:center}#studio-profile .hc-founder-projects strong{font-size:.93rem}#studio-profile .hc-founder-projects span{font-size:.78rem}}
+@media(max-width:350px){#studio-profile .hc-founder-services li{grid-template-columns:62px minmax(0,1fr)}#studio-profile .hc-founder-projects a{grid-template-columns:74px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#studio-profile .hc-founder-project-media img{transition:none;transform:none!important}}
 </style></head><body><div id="hc-intro-loader" role="status" aria-label="Loading Haseeb Crafts"><div class="hc-intro-inner"><div class="hc-intro-art"><img src="/assets/haseeb-crafts-animated.svg?v=neon4" alt="Haseeb Crafts animated logo" width="1254" height="1254" fetchpriority="high"></div></div></div><script src="/assets/intro-loader.js?v=4"></script>
 <a class="skip" href="#main">Skip to content</a>
 <canvas id="smoke" aria-hidden="true"></canvas>
@@ -107,26 +133,30 @@
     </aside>
   </div>
   <div class="hc-founder-grid">
-    <article class="hc-founder-card">
-      <h3>Creative &amp; technical services</h3>
-      <p>Digital solutions for businesses and personal brands.</p>
+    <article class="hc-founder-card hc-founder-services-card">
+      <header class="hc-founder-card-head">
+        <h3>Creative &amp; technical services</h3>
+        <p>Digital solutions for businesses and personal brands.</p>
+      </header>
       <ul class="hc-founder-services">
-        <li><strong>Web &amp; commerce</strong><span>Responsive web design, WordPress, Elementor and WooCommerce</span></li>
-        <li><strong>Creative design</strong><span>Motion graphics, video editing, visual identity and social media graphics</span></li>
-        <li><strong>Digital tools</strong><span>Browser extensions, dashboards, AI assistants, desktop tools and automation</span></li>
+        <li><img src="/assets/hc-realistic-01.webp" alt="Responsive website design workspace" width="960" height="640" loading="lazy" decoding="async"><div><strong>Web &amp; commerce</strong><span>Responsive web design, WordPress, Elementor and WooCommerce.</span></div></li>
+        <li><img src="/assets/hc-realistic-08.webp" alt="Motion graphics and creative editing workspace" width="960" height="640" loading="lazy" decoding="async"><div><strong>Creative design</strong><span>Motion graphics, video editing, visual identity and social media graphics.</span></div></li>
+        <li><img src="/assets/hc-realistic-10.webp" alt="Digital dashboard design workspace" width="960" height="640" loading="lazy" decoding="async"><div><strong>Digital tools</strong><span>Browser extensions, dashboards, AI assistants, desktop tools and automation.</span></div></li>
       </ul>
-      <a class="hc-founder-link" href="/services/">Explore all services and deliverables</a>
+      <a class="hc-founder-link" href="/services/">Explore all services</a>
     </article>
-    <article class="hc-founder-card">
-      <h3>Public work &amp; projects</h3>
-      <p>The portfolio links to original website projects and labels concept studies separately.</p>
+    <article class="hc-founder-card hc-founder-work-card">
+      <header class="hc-founder-card-head">
+        <h3>Public work &amp; projects</h3>
+        <p>Explore original website projects, design demonstrations and digital tools. Concept studies are labelled separately in the portfolio.</p>
+      </header>
       <div class="hc-founder-projects">
-        <a href="https://addastravels.com/"><strong>Addas Travels</strong><span>Website project · Travel</span></a>
-        <a href="https://trtpackaging.com/"><strong>TRT Packaging</strong><span>Website project · Packaging</span></a>
-        <a href="/motion/"><strong>Motion design</strong><span>Creative demonstrations</span></a>
-        <a href="/maps-lead-finder/"><strong>Maps Lead Finder</strong><span>Browser research tool</span></a>
+        <a href="https://addastravels.com/"><div class="hc-founder-project-media hc-founder-travel"><img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Faddastravels.com%2F?w=500" alt="Addas Travels website preview" width="500" height="300" loading="lazy" decoding="async" onerror="this.hidden=true"></div><div class="hc-founder-project-copy"><strong>Addas Travels</strong><span>Travel website</span></div></a>
+        <a href="https://trtpackaging.com/"><div class="hc-founder-project-media hc-founder-packaging"><img src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Ftrtpackaging.com%2F?w=500" alt="TRT Packaging website preview" width="500" height="300" loading="lazy" decoding="async" onerror="this.hidden=true"></div><div class="hc-founder-project-copy"><strong>TRT Packaging</strong><span>Packaging website</span></div></a>
+        <a href="/motion/"><div class="hc-founder-project-media"><img src="/assets/a126ff419f0ff405.jpg" alt="Video editing workstation illustration" width="1500" height="500" loading="lazy" decoding="async"></div><div class="hc-founder-project-copy"><strong>Motion design</strong><span>Creative demonstrations</span></div></a>
+        <a href="/maps-lead-finder/"><div class="hc-founder-project-media"><img src="/assets/93f3220c2308f580.jpg" alt="Business research workspace illustration" width="900" height="600" loading="lazy" decoding="async"></div><div class="hc-founder-project-copy"><strong>Maps Lead Finder</strong><span>Browser research tool</span></div></a>
       </div>
-      <a class="hc-founder-link" href="/work/">View the portfolio</a>
+      <a class="hc-founder-link" href="/work/">View full portfolio</a>
     </article>
   </div>
   <div class="hc-founder-footer">
