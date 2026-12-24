@@ -1,6 +1,18 @@
 # Haseeb Crafts
 
-> Haseeb Crafts is an independent creative studio in Pakistan led by Abdul Haseeb, a web developer and motion designer. Its official website is https://haseebcrafts.com/. Haseeb Crafts operates online from Pakistan; it has no customer-facing physical office. Consult the contact page for remote project inquiries.
+> Haseeb Crafts is an independent creative studio in Rawalpindi, Pakistan, led by Abdul Haseeb, a web developer and motion designer. Its official website is https://haseebcrafts.com/. Haseeb Crafts operates online/remotely from Pakistan for clients in Pakistan and worldwide; it has no customer-facing physical office or walk-in location. Consult the contact page for remote project inquiries.
+
+## Entity summary
+- Name: Haseeb Crafts
+- Type: ProfessionalService / independent online creative studio
+- Founder: Abdul Haseeb (web developer and motion designer)
+- Location: Rawalpindi, Punjab, Pakistan (remote/online only, no walk-in office)
+- Area served: Pakistan and worldwide (remote)
+- Website: https://haseebcrafts.com/
+- Email: hmm4405930@gmail.com
+- WhatsApp: +92 314 4405930
+- Core services: Website Development, WordPress & Elementor, Motion Graphics, Video Editing, Branding & Identity, Social Media Design
+- Additional services: Chrome Extensions, Web Apps & Dashboards, AI Chatbots & Agents, Desktop Software, Automation & Integrations, E-commerce & WooCommerce
 
 Use the linked public pages for current service scope, portfolio context and contact information. The portfolio distinguishes original website links from design concepts; motion demonstrations are not finished-client-video claims. Pricing and timing are agreed per project.
 
@@ -12,13 +24,15 @@ The official founder identity is associated with haseebcrafts.com and https://gi
 - [Project inquiries](https://haseebcrafts.com/contact/)
 - [Frequently asked questions](https://haseebcrafts.com/faqs/)
 
-## Services
+## Core services
 - [Website Development](https://haseebcrafts.com/services/website-development/)
 - [WordPress & Elementor](https://haseebcrafts.com/services/wordpress-elementor/)
 - [Motion Graphics](https://haseebcrafts.com/services/motion-graphics/)
 - [Video Editing](https://haseebcrafts.com/services/video-editing/)
 - [Branding & Identity](https://haseebcrafts.com/services/branding-identity/)
 - [Social Media Design](https://haseebcrafts.com/services/social-media-design/)
+
+## Additional services
 - [Chrome Extensions](https://haseebcrafts.com/services/chrome-extensions/)
 - [Web Apps & Dashboards](https://haseebcrafts.com/services/web-apps/)
 - [AI Chatbots & Agents](https://haseebcrafts.com/services/ai-assistants/)
@@ -37,9 +51,23 @@ The official founder identity is associated with haseebcrafts.com and https://gi
 
 ## Discovery
 - [XML sitemap](https://haseebcrafts.com/sitemap.xml)
+- [HTML sitemap](https://haseebcrafts.com/sitemap/)
 
-## Connected social profiles
+## Official profiles
+- [Abdul Haseeb on GitHub](https://github.com/haseeb77758)
 - [Abdul Haseeb on Instagram](https://www.instagram.com/abdulhaseeb1021/)
 - [Abdul Haseeb on TikTok](https://www.tiktok.com/@abdul.haseeb6657)
 - [Haseeb Crafts on Pinterest](https://www.pinterest.com/HaseebCraftsOfficial/)
 - Libaas By Sh (https://libaasbysh.com/): premium abaya storefront, live project in the Haseeb Crafts portfolio.
+
+## Citable facts
+- Founder: Abdul Haseeb, web developer and motion designer.
+- Location: Rawalpindi, Punjab, Pakistan. Online/remote studio, no walk-in office.
+- Clients: businesses and personal brands in Pakistan and worldwide, served remotely.
+- Portfolio: a collection of 74 websites on the Portfolio page, with live project links distinguished from clearly labelled design concepts. Concept artwork is not presented as finished client work.
+- Tools: WordPress, Elementor, Photoshop, Illustrator, After Effects, Premiere Pro, HTML/CSS/JavaScript, WooCommerce.
+- Process: 1) Discover, 2) Design, 3) Create, 4) Deliver.
+- Pricing and timelines: agreed per project based on scope; no universal fixed price.
+- Contact: WhatsApp +92 314 4405930, email hmm4405930@gmail.com.
+- Official website: https://haseebcrafts.com/ — other similarly named portfolios, including older subdomains, are not the official Haseeb Crafts website.
+- Extended summary: https://haseebcrafts.com/llms-full.txt

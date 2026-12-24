@@ -766,6 +766,10 @@ window.HC_VIDEOS = { client: [], user: [], showreel: "/videos/showreel.mp4" };
     $$('[data-render]', root).forEach(function (g) { if (g.getAttribute('data-done')) return; g.setAttribute('data-done', '1'); (CFG[g.getAttribute('data-render')] || []).forEach(function (v) { g.appendChild(card(v, g.getAttribute('data-render'))); }); });
     $$('.vsingle', root).forEach(function (w) {
       if (w.getAttribute('data-done')) return; w.setAttribute('data-done', '1');
+      /* Only request a video file when one is actually published; otherwise
+         the hidden placeholder would 404 on every concept page. Set
+         data-video-available="true" on the section when the file exists. */
+      if (w.getAttribute('data-video-available') !== 'true') { w.hidden = true; return; }
       var file = w.getAttribute('data-file') === 'showreel' ? (CFG.showreel || '/videos/showreel.mp4') : w.getAttribute('data-file'), f = $('.vframe', w);
       var v = mount(f, file, w.getAttribute('data-title'), function () { w.hidden = true; });
       v.addEventListener('loadedmetadata', function () { w.hidden = false; });

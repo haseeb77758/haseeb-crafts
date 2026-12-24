@@ -65,12 +65,12 @@ def build():
   meta(head,'robots','noindex,follow' if route=='404' else 'index,follow,max-image-preview:large')
   canonical=URL+(route.strip('/')+'/' if route!='/' and route!='404' else '')
   if route!='404':etree.SubElement(head,'link',rel='canonical',href=canonical)
-  for key,value in {'type':'website','site_name':'Haseeb Crafts','locale':'en_US','title':title,'description':desc,'url':canonical,'image':URL+'assets/social-preview.jpg','image:width':'1200','image:height':'630','image:alt':'Haseeb Crafts — Abdul Haseeb and creative studio services'}.items():meta(head,'og:'+key,value,True)
+  for key,value in {'type':'website','site_name':'Haseeb Crafts','locale':'en_PK','title':title,'description':desc,'url':canonical,'image':URL+'assets/social-preview.jpg','image:width':'1200','image:height':'630','image:alt':'Haseeb Crafts — Abdul Haseeb and creative studio services'}.items():meta(head,'og:'+key,value,True)
   for key,value in {'card':'summary_large_image','title':title,'description':desc,'image':URL+'assets/social-preview.jpg','image:alt':'Haseeb Crafts creative studio introduction'}.items():meta(head,'twitter:'+key,value)
-  graph=[{'@type':'Organization','@id':URL+'#studio','name':'Haseeb Crafts','url':URL,'email':'hmm4405930@gmail.com','telephone':'+923144405930','founder':{'@id':URL+'#haseeb'},'description':'Haseeb Crafts is a Pakistan-based creative studio for websites, motion design, editing and digital solutions.','areaServed':{'@type':'Country','name':'Pakistan'}},
-   {'@type':'Person','@id':URL+'#haseeb','name':'Abdul Haseeb','url':URL+'about/','worksFor':{'@id':URL+'#studio'},'jobTitle':'Web Developer and Motion Designer'},
-   {'@type':'WebSite','@id':URL+'#website','url':URL,'name':'Haseeb Crafts','publisher':{'@id':URL+'#studio'},'alternateName':'Haseeb Crafts by Abdul Haseeb','inLanguage':'en'},
-   {'@type':'WebPage','@id':canonical+'#webpage','url':canonical,'name':title,'description':desc,'isPartOf':{'@id':URL+'#website'},'about':{'@id':URL+'#studio'},'inLanguage':'en'}]
+  graph=[{'@type':'Organization','@id':URL+'#studio','name':'Haseeb Crafts','url':URL,'email':'hmm4405930@gmail.com','telephone':'+923144405930','founder':{'@id':URL+'#haseeb'},'description':'Haseeb Crafts is a Pakistan-based creative studio for websites, motion design, editing and digital solutions.','areaServed':[{'@type':'Country','name':'Pakistan'},{'@type':'Place','name':'Worldwide (remote)'}],'address':{'@type':'PostalAddress','addressLocality':'Rawalpindi','addressRegion':'Punjab','addressCountry':'PK'},'contactPoint':[{'@type':'ContactPoint','contactType':'customer support','email':'hmm4405930@gmail.com','telephone':'+923144405930','url':URL+'contact/','areaServed':'PK','availableLanguage':['en','ur']}],'sameAs':['https://github.com/haseeb77758','https://www.instagram.com/abdulhaseeb1021/','https://www.tiktok.com/@abdul.haseeb6657','https://www.pinterest.com/HaseebCraftsOfficial/']},
+   {'@type':'Person','@id':URL+'#haseeb','name':'Abdul Haseeb','url':URL+'about/','worksFor':{'@id':URL+'#studio'},'jobTitle':'Web Developer and Motion Designer','sameAs':['https://github.com/haseeb77758','https://www.instagram.com/abdulhaseeb1021/','https://www.tiktok.com/@abdul.haseeb6657','https://www.pinterest.com/HaseebCraftsOfficial/']},
+   {'@type':'WebSite','@id':URL+'#website','url':URL,'name':'Haseeb Crafts','publisher':{'@id':URL+'#studio'},'alternateName':'Haseeb Crafts by Abdul Haseeb','inLanguage':'en-PK'},
+   {'@type':'WebPage','@id':canonical+'#webpage','url':canonical,'name':title,'description':desc,'isPartOf':{'@id':URL+'#website'},'about':{'@id':URL+'#studio'},'inLanguage':'en-PK'}]
   if route.startswith('/services/') and route!='/services/':graph.append({'@type':'Service','name':view.xpath('.//h1')[0].text_content().strip(),'description':desc,'url':canonical,'provider':{'@id':URL+'#studio'}})
   if route!='404':etree.SubElement(head,'script',type='application/ld+json').text=json.dumps({'@context':'https://schema.org','@graph':graph},ensure_ascii=False)
   for a in doc.xpath('//*[@data-navlink or @data-navlink2]'):
@@ -80,7 +80,7 @@ def build():
  sitemap=etree.Element('urlset',nsmap={None:'http://www.sitemaps.org/schemas/sitemap/0.9'})
  for route in routes:
   if route=='404':continue
-  u=etree.SubElement(sitemap,'url');etree.SubElement(u,'loc').text=URL+(route.strip('/')+'/' if route!='/' else '')
+  u=etree.SubElement(sitemap,'url');etree.SubElement(u,'loc').text=URL+(route.strip('/')+'/' if route!='/' else '');etree.SubElement(u,'lastmod').text=__import__('datetime').date.today().isoformat()
  (ROOT/'sitemap.xml').write_bytes(etree.tostring(sitemap,xml_declaration=True,encoding='UTF-8',pretty_print=True))
  (ROOT/'index (1).html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+URL+'"><meta http-equiv="refresh" content="0;url='+URL+'"><title>Haseeb Crafts</title></head><body><a href="'+URL+'">Visit Haseeb Crafts</a></body></html>')
  # The template is not a public landing page.
