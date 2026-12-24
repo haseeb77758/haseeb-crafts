@@ -159,7 +159,7 @@ body.hcl .hcb-blog-hero .hcb-hero-stats strong{color:#fff}
 @media(max-width:640px){body.hcl .hcb-blog-hero{padding:28px 20px 26px}body.hcl .hcb-blog-hero .hcb-hero-stats{gap:8px 18px}}
 /* blog hero premium full-bleed centered (Abdul TRT reference 2026-12-24) */
 body.hcl.hcb-standalone .hcb:has(>.hcb-blog-hero){padding-top:0}
-body.hcl .hcb-blog-hero{width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none;min-height:clamp(560px,78vh,820px);display:grid;place-items:center;text-align:center;padding:clamp(64px,8vh,96px) 24px;background:radial-gradient(ellipse 72% 62% at 50% 48%,rgba(5,31,32,.88) 0%,rgba(5,31,32,.72) 52%,rgba(5,31,32,.45) 100%),linear-gradient(180deg,rgba(5,31,32,.55),rgba(5,31,32,.35) 45%,rgba(5,31,32,.68)),url("/assets/blog/juniper-lane-brand-preview.webp") center/cover no-repeat var(--forest)}
+body.hcl .hcb-blog-hero{width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none;min-height:clamp(560px,78vh,820px);display:grid;place-items:center;text-align:center;padding:clamp(64px,8vh,96px) 24px;background:radial-gradient(ellipse 68% 60% at 50% 48%,rgba(5,31,32,.60) 0%,rgba(5,31,32,.40) 55%,rgba(5,31,32,.14) 100%),linear-gradient(180deg,rgba(5,31,32,.30),rgba(5,31,32,.10) 45%,rgba(5,31,32,.40)),url("/assets/blog/juniper-lane-brand-preview.webp") center/cover no-repeat var(--forest)}
 body.hcl .hcb-blog-hero .hcb-hero-grid{width:min(940px,100%);grid-template-columns:minmax(0,1fr);justify-items:center}
 body.hcl .hcb-blog-hero .hcb-eyebrow-light{letter-spacing:.32em;font-weight:800;font-size:.82rem;margin:0 0 20px}
 body.hcl .hcb-blog-hero h1{font-size:clamp(3rem,6.2vw,5.4rem);line-height:1.04;max-width:none;margin:0 auto 24px;letter-spacing:-.01em}
@@ -169,3 +169,8 @@ body.hcl .hcb-blog-hero .hcb-hero-actions .hcb-btn{padding:16px 34px;font-size:1
 body.hcl .hcb-blog-hero .hcb-hero-stats{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;border-top:1px solid rgba(255,255,255,.3);padding-top:24px;margin:0;list-style:none}
 @media(max-width:1024px){body.hcl .hcb-blog-hero{min-height:clamp(520px,74vh,720px)}body.hcl .hcb-blog-hero h1{font-size:clamp(2.7rem,7vw,4.2rem)}}
 @media(max-width:640px){body.hcl .hcb-blog-hero{min-height:600px;padding:56px 20px 48px}body.hcl .hcb-blog-hero h1{font-size:2.55rem}body.hcl .hcb-blog-hero .hcb-hero-actions{width:100%}body.hcl .hcb-blog-hero .hcb-hero-stats{gap:8px 20px}}
+/* blog hero lighter overlay (Abdul: itna zyada dark nahi, 2026-12-24) */
+body.hcl .hcb-blog-hero h1{text-shadow:0 2px 22px rgba(5,31,32,.55)}
+body.hcl .hcb-blog-hero .hcb-intro-light,body.hcl .hcb-blog-hero .hcb-eyebrow-light,body.hcl .hcb-blog-hero .hcb-hero-stats{text-shadow:0 1px 12px rgba(5,31,32,.65)}
+body.hcl .hcb-blog-hero .hcb-btn-ghost{background:rgba(5,31,32,.38)}
+body.hcl .hcb-blog-hero .hcb-btn-ghost:hover{background:rgba(5,31,32,.52)}
