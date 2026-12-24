@@ -157,3 +157,15 @@ body.hcl .hcb-blog-hero .hcb-hero-stats{border-top-color:rgba(255,255,255,.28);c
 body.hcl .hcb-blog-hero .hcb-hero-stats strong{color:#fff}
 @media(max-width:1024px){body.hcl .hcb-blog-hero{background:linear-gradient(180deg,rgba(5,31,32,.92) 0%,rgba(5,31,32,.85) 58%,rgba(5,31,32,.62) 100%),url("/assets/blog/juniper-lane-brand-preview.webp") center/cover no-repeat var(--forest)}body.hcl .hcb-blog-hero .hcb-hero-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){body.hcl .hcb-blog-hero{padding:28px 20px 26px}body.hcl .hcb-blog-hero .hcb-hero-stats{gap:8px 18px}}
+/* blog hero premium full-bleed centered (Abdul TRT reference 2026-12-24) */
+body.hcl.hcb-standalone .hcb:has(>.hcb-blog-hero){padding-top:0}
+body.hcl .hcb-blog-hero{width:100%;max-width:none;margin:0;border-radius:0;box-shadow:none;min-height:clamp(560px,78vh,820px);display:grid;place-items:center;text-align:center;padding:clamp(64px,8vh,96px) 24px;background:radial-gradient(ellipse 72% 62% at 50% 48%,rgba(5,31,32,.88) 0%,rgba(5,31,32,.72) 52%,rgba(5,31,32,.45) 100%),linear-gradient(180deg,rgba(5,31,32,.55),rgba(5,31,32,.35) 45%,rgba(5,31,32,.68)),url("/assets/blog/juniper-lane-brand-preview.webp") center/cover no-repeat var(--forest)}
+body.hcl .hcb-blog-hero .hcb-hero-grid{width:min(940px,100%);grid-template-columns:minmax(0,1fr);justify-items:center}
+body.hcl .hcb-blog-hero .hcb-eyebrow-light{letter-spacing:.32em;font-weight:800;font-size:.82rem;margin:0 0 20px}
+body.hcl .hcb-blog-hero h1{font-size:clamp(3rem,6.2vw,5.4rem);line-height:1.04;max-width:none;margin:0 auto 24px;letter-spacing:-.01em}
+body.hcl .hcb-blog-hero .hcb-intro-light{max-width:720px;margin:0 auto 34px;font-size:clamp(1.02rem,1.5vw,1.22rem);line-height:1.7}
+body.hcl .hcb-blog-hero .hcb-hero-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:0 0 40px}
+body.hcl .hcb-blog-hero .hcb-hero-actions .hcb-btn{padding:16px 34px;font-size:1.02rem;border-radius:999px}
+body.hcl .hcb-blog-hero .hcb-hero-stats{display:flex;flex-wrap:wrap;gap:10px 34px;justify-content:center;border-top:1px solid rgba(255,255,255,.3);padding-top:24px;margin:0;list-style:none}
+@media(max-width:1024px){body.hcl .hcb-blog-hero{min-height:clamp(520px,74vh,720px)}body.hcl .hcb-blog-hero h1{font-size:clamp(2.7rem,7vw,4.2rem)}}
+@media(max-width:640px){body.hcl .hcb-blog-hero{min-height:600px;padding:56px 20px 48px}body.hcl .hcb-blog-hero h1{font-size:2.55rem}body.hcl .hcb-blog-hero .hcb-hero-actions{width:100%}body.hcl .hcb-blog-hero .hcb-hero-stats{gap:8px 20px}}
