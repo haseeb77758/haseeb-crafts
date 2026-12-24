@@ -296,14 +296,14 @@ body:has(.hd-nav a[href="/"][aria-current="page"]) .hd-pill{opacity:1;transform:
 </style>
 <style id="hc-mobile-hero-fix">
 @media(max-width:1024px){
-.hc-approved-hero,section.view:has(>.hc-approved-visual){grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:92px 16px 26px!important;row-gap:20px!important}
-.hc-approved-visual{grid-column:1/-1!important;min-height:480px!important;margin:0!important}
-.hc-approved-panel{grid-column:1/-1!important;width:100%!important;max-width:none!important;margin:0!important;padding:24px 20px!important;border-radius:26px!important}
+.hc-approved-hero,section.view:has(>.hc-approved-visual){grid-template-columns:minmax(0,1fr)!important;min-height:0!important;padding:92px 16px 0!important;row-gap:0!important}
+.hc-approved-visual{grid-column:1/-1!important;min-height:min(560px,150vw)!important;margin:0!important}
+.hc-approved-panel{grid-column:1/-1!important;width:100%!important;max-width:none!important;margin:-18px 0 0!important;padding:24px 20px!important;border-radius:26px!important;position:relative!important;z-index:6!important}
 .hc-approved-name{top:0!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;width:100%!important;max-width:100%!important;text-align:center!important}.hc-approved-swash{margin-left:auto!important;margin-right:auto!important}
 .hc-approved-abdul{font-size:clamp(64px,20vw,92px)!important}
 .hc-approved-haseeb{font-size:clamp(54px,17vw,78px)!important}
-.hc-approved-portrait{left:50%!important;right:auto!important;bottom:0!important;transform:translateX(-50%)!important;width:min(62vw,300px)!important;max-height:72%!important;animation-name:hcApprovedPopMobile!important}
-.hc-approved-role{display:block!important;left:50%!important;right:auto!important;top:172px!important;bottom:auto!important;transform:translateX(-50%)!important;text-align:center!important;max-width:92%!important;z-index:5!important;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hc-approved-portrait{left:50%!important;right:auto!important;bottom:-12px!important;transform:translateX(-50%)!important;width:min(86vw,420px)!important;max-height:92%!important;animation-name:hcApprovedPopMobile!important}
+.hc-approved-role{display:none!important}
 .hc-approved-role small{display:block!important;max-width:none!important;font-size:11px!important;line-height:1.5!important;margin-bottom:0!important;text-align:center!important;white-space:nowrap!important}
 .hc-approved-role a{display:none!important}
 .hc-approved-panel h1{font-size:34px!important}
