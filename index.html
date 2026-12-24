@@ -341,12 +341,128 @@ body:has(.hd-nav a[href="/"][aria-current="page"]) .hd-pill{opacity:1;transform:
 /* Character up close with the name; head overlaps HASEEB, name behind portrait (z1 < z2) */
 .hc-approved-name{z-index:1!important}
 .hc-approved-portrait{z-index:2!important}
+/* Abdul slightly bigger; HASEEB starts at same left edge as Abdul (aligned stack).
+   Character nudged left so E stays behind head and B clears on the right. */
 @media(max-width:1024px){
-.hc-approved-visual{min-height:min(560px,calc(clamp(64px,20vw,92px)*.82 + clamp(54px,17vw,78px)*.9 + min(86vw,420px) - 54px))!important}
+.hc-approved-visual{min-height:min(610px,calc(clamp(76px,23.5vw,108px)*.82 + clamp(54px,17vw,78px)*.9 + min(96vw,470px) - 54px))!important}
+.hc-approved-portrait{width:min(96vw,470px)!important}
+.hc-approved-name{width:max-content!important;max-width:96vw!important;text-align:left!important}
+.hc-approved-abdul{font-size:clamp(76px,23.5vw,108px)!important}
+.hc-approved-haseeb{margin-left:0!important}
+.hc-approved-swash{margin:.1em 0 0 .3em!important}
 }
 @media(min-width:1025px){
-.hc-approved-name{top:12%!important}
-.hc-approved-portrait{width:min(82%,700px)!important;max-height:100%!important}
+.hc-approved-name{top:10%!important}
+.hc-approved-abdul{font-size:clamp(94px,10vw,194px)!important}
+.hc-approved-haseeb{margin-left:0!important;font-size:clamp(80px,8.8vw,170px)!important}
+.hc-approved-portrait{width:min(88%,760px)!important;max-height:100%!important;right:calc(2% + 30px)!important}
+}
+@media(min-width:1700px){
+.hc-approved-name{top:9%!important}
+.hc-approved-portrait{width:min(84%,705px)!important;right:calc(2% + 165px)!important}
+.hc-approved-role{text-shadow:0 1px 10px rgba(5,31,32,.85),0 0 3px rgba(5,31,32,.9)!important}
+}
+/* Avatar properly bigger + card alongside it: card column pulled closer (55/45, tight gap),
+   avatar scaled up and reaching toward the card edge, E still behind head, B visible. */
+@media(min-width:1025px){
+.hc-approved-hero{grid-template-columns:minmax(0,54fr) minmax(0,46fr)!important;column-gap:clamp(10px,1vw,16px)!important}
+.hc-approved-portrait{width:min(52vw,850px)!important;max-height:104%!important;right:-3%!important}
+.hc-approved-role{text-shadow:0 1px 10px rgba(5,31,32,.85),0 0 3px rgba(5,31,32,.9)!important}
+}
+@media(max-width:1024px){
+.hc-approved-visual{min-height:min(680px,calc(clamp(76px,23.5vw,108px)*.82 + clamp(54px,17vw,78px)*.9 + min(108vw,540px) - 54px))!important}
+.hc-approved-portrait{width:min(108vw,540px)!important}
+}
+
+/* Slim professional card: less text, narrower/shorter, avatar prominent.
+   Excess card blocks hidden visually (tags/note/urdu/tools); facts remain in page/schema. */
+.hc-approved-panel .hc-approved-tags,.hc-approved-panel .hc-approved-note,.hc-approved-panel .hc-hero-urdu,.hc-approved-panel .hc-approved-tools{display:none!important}
+.hc-approved-panel .hc-hero-proof{list-style:none!important;margin:16px 0 0!important;padding:14px 0 0!important;border-top:1px solid rgba(5,31,32,.12)!important;display:flex!important;flex-wrap:wrap!important;gap:4px 8px!important;font-size:13px!important;font-weight:700!important;color:#205a3a!important}
+.hc-approved-panel .hc-hero-proof li{display:inline!important}
+.hc-approved-panel .hc-hero-proof li:nth-child(3){display:none!important}
+.hc-approved-panel .hc-hero-proof li:first-child::after{content:" ·"!important}
+.hc-card-view{display:flex!important;align-items:center!important;justify-content:center!important;margin-top:10px!important;padding:13px 22px!important;border-radius:99px!important;border:1.5px solid rgba(5,31,32,.28)!important;color:#051f20!important;font-weight:800!important;font-size:15px!important;text-decoration:none!important;background:transparent!important;transition:background .2s,border-color .2s}
+.hc-card-view:hover{background:rgba(36,105,75,.08)!important;border-color:#24694B!important}
+@media(min-width:1025px){
+.hc-approved-hero{grid-template-columns:minmax(0,60fr) minmax(0,40fr)!important;column-gap:clamp(12px,1.4vw,28px)!important}
+.hc-approved-panel{max-width:520px!important;justify-self:start!important;padding:30px 32px!important;border-radius:24px!important}
+.hc-approved-panel h1{font-size:clamp(32px,2.6vw,44px)!important;margin:10px 0 6px!important}
+.hc-approved-panel h2{font-size:clamp(19px,1.5vw,24px)!important}
+.hc-approved-panel .hc-approved-lead{font-size:15px!important;line-height:1.55!important;margin:10px 0 18px!important}
+.hc-approved-panel .hc-order-button{padding:15px 22px!important;font-size:16px!important}
+.hc-approved-portrait{right:9%!important}
+@media(max-width:1699px){.hc-approved-name{top:6.5%!important}}
+}
+@media(max-width:1024px){
+.hc-approved-panel{padding:22px 20px!important;border-radius:22px!important}
+.hc-approved-panel h1{font-size:29px!important;margin:8px 0 5px!important}
+.hc-approved-panel h2{font-size:19px!important}
+.hc-approved-panel .hc-approved-lead{font-size:14.5px!important;line-height:1.55!important;margin:9px 0 16px!important}
+.hc-approved-panel .hc-order-button{padding:15px 20px!important;font-size:16px!important;min-height:52px!important}
+.hc-card-view{padding:12px 20px!important;font-size:14.5px!important}
+.hc-approved-panel .hc-hero-proof{font-size:12.5px!important;margin-top:14px!important;padding-top:12px!important}
+}
+
+/* Medium card (not slim, not old-big): some content back, HASEEB bigger reaching
+   close to the card, avatar head over the EE letters, B visible before the card. */
+.hc-approved-panel .hc-approved-tags{display:flex!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 18px!important}
+.hc-approved-panel .hc-approved-tags span{white-space:nowrap!important;padding:7px 13px!important;border:1px solid rgba(36,105,75,.35)!important;border-radius:99px!important;background:rgba(36,105,75,.07)!important;font-size:12.5px!important;font-weight:800!important;color:#143528!important}
+.hc-approved-panel .hc-approved-tags span::after{display:none!important}
+.hc-approved-panel .hc-approved-note{display:block!important;margin:10px 0 0!important;text-align:center!important;font-size:13px!important;color:#4b5f55!important}
+.hc-approved-panel .hc-hero-proof{display:block!important;margin:18px 0 0!important;padding:16px 0 0!important}
+.hc-approved-panel .hc-hero-proof li{display:block!important;padding:3px 0 3px 22px!important;position:relative!important;font-size:14px!important}
+.hc-approved-panel .hc-hero-proof li:nth-child(3){display:block!important}
+.hc-approved-panel .hc-hero-proof li::before{content:"\2713"!important;position:absolute!important;left:0!important;color:#24694B!important;font-weight:900!important}
+.hc-approved-panel .hc-hero-proof li:first-child::after{content:none!important}
+@media(min-width:1025px){
+.hc-approved-hero{grid-template-columns:minmax(0,57fr) minmax(0,43fr)!important;column-gap:clamp(14px,1.2vw,22px)!important}
+.hc-approved-panel{max-width:660px!important;padding:32px 38px!important}
+.hc-approved-panel h1{font-size:clamp(36px,2.7vw,48px)!important}
+.hc-approved-panel .hc-approved-lead{font-size:15.5px!important;margin:12px 0 16px!important}
+.hc-approved-name{top:7.5%!important}
+.hc-approved-abdul{font-size:clamp(98px,10.4vw,202px)!important}
+.hc-approved-haseeb{font-size:clamp(104px,12vw,230px)!important}
+.hc-approved-portrait{right:-19%!important}
+}
+@media(min-width:1700px){
+.hc-approved-name{top:7%!important}
+.hc-approved-portrait{right:-16.5%!important}
+}
+@media(min-width:1850px){
+.hc-approved-portrait{right:-8.5%!important}
+}
+@media(max-width:1024px){
+.hc-approved-visual{min-height:min(700px,calc(clamp(76px,23.5vw,108px)*.82 + clamp(62px,18.5vw,88px)*.9 + min(108vw,540px) - 54px))!important}
+.hc-approved-haseeb{font-size:clamp(62px,18.5vw,88px)!important}
+.hc-approved-portrait{transform:translateX(calc(-50% + 18px))!important}
+.hc-approved-panel{padding:20px!important}
+.hc-approved-panel .hc-approved-tags span{padding:6px 11px!important;font-size:12px!important}
+.hc-approved-panel .hc-approved-lead{margin:8px 0 12px!important}
+.hc-approved-panel .hc-order-button{padding:13px 20px!important;min-height:48px!important}
+.hc-card-view{padding:11px 20px!important}
+.hc-approved-panel .hc-hero-proof{margin-top:14px!important;padding-top:12px!important}
+.hc-approved-panel .hc-hero-proof li{padding-top:2px!important;padding-bottom:2px!important}
+.hc-approved-panel .hc-approved-tags{margin:0 0 16px!important}
+.hc-approved-panel .hc-hero-proof li{font-size:13.5px!important}
+}
+
+/* Card slight shift right + a bit taller (Abdul): only the card moves/grows;
+   avatar, name, EE overlap, B and alignment untouched. */
+@media(min-width:1025px){
+.hc-approved-panel{transform:translateX(42px)!important;padding:46px 38px!important}
+.hc-approved-panel .hc-approved-lead{margin:16px 0 22px!important}
+.hc-approved-panel .hc-approved-tags{margin:0 0 24px!important}
+.hc-approved-panel .hc-approved-note{margin:14px 0 0!important}
+.hc-approved-panel .hc-hero-proof{margin:24px 0 0!important;padding:20px 0 0!important}
+.hc-approved-panel .hc-hero-proof li{padding-top:5px!important;padding-bottom:5px!important}
+}
+@media(max-width:1024px){
+.hc-approved-panel{padding:30px 20px!important}
+.hc-approved-panel .hc-approved-lead{margin:12px 0 18px!important}
+.hc-approved-panel .hc-approved-tags{margin:0 0 22px!important}
+.hc-approved-panel .hc-approved-note{margin:14px 0 0!important}
+.hc-approved-panel .hc-hero-proof{margin-top:20px!important;padding-top:16px!important}
+.hc-approved-panel .hc-hero-proof li{padding-top:4px!important;padding-bottom:4px!important}
 }
 </style></head><body class="hc-uni">
 <style id="hc-seo-accessibility">.hc-sc-dots button,.hc-sc-dots button.on{min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important}.hc-sc-dots button::before{left:18px!important;top:18px!important;background:#486453!important}.hc-sc-dots button.on::before{left:12px!important;top:18px!important;background:#174b30!important}.hc-sc-arrow{min-width:44px!important;min-height:44px!important}.hc-sc-heading h2 em{color:#355e27!important}.hc-sc-footnote{color:#46564c!important}a:focus-visible,button:focus-visible{outline:3px solid #147344;outline-offset:3px}</style><link rel="stylesheet" href="/assets/audit-fixes.css?v=20261221-2"><script src="/assets/audit-fixes.js?v=20261221-2" defer></script><link rel="stylesheet" href="/assets/hc-home-carousel.css?v=20261224-cf5"><script src="/assets/hc-home-carousel.js?v=20261224-cf5" defer></script></head><body>
@@ -364,9 +480,9 @@ body:has(.hd-nav a[href="/"][aria-current="page"]) .hd-pill{opacity:1;transform:
 <div class="hc-approved-portrait"><picture class="hc-responsive-picture"><source type="image/avif" srcset="/assets/bd06a64e84f9da52-400.avif 400w, /assets/bd06a64e84f9da52-600.avif 600w, /assets/bd06a64e84f9da52-800.avif 800w, /assets/bd06a64e84f9da52-1100.avif 1100w" sizes="(max-width: 760px) 75vw, (max-width: 1680px) 49vw, 720px"><img alt="Haseeb in sunglasses and a grey sweatshirt with an HC logo, arms crossed" width="1100" height="1100" decoding="async" src="/assets/bd06a64e84f9da52-800.webp" srcset="/assets/bd06a64e84f9da52-400.webp 400w, /assets/bd06a64e84f9da52-600.webp 600w, /assets/bd06a64e84f9da52-800.webp 800w, /assets/bd06a64e84f9da52.webp 1100w" sizes="(max-width: 760px) 75vw, (max-width: 1680px) 49vw, 720px" loading="eager" fetchpriority="high"></picture></div>
 <div class="hc-approved-role"><small>— MULTIDISCIPLINARY CREATIVE STUDIO</small><a href="/work/">View my portfolio</a></div>
 </div>
-<div class="hc-approved-panel"><p class="hc-approved-eyebrow">HASEEB CRAFTS · CREATIVE STUDIO</p><h1>Web &amp; <em>Motion Design.</em></h1><h2>Hi, I’m Abdul Haseeb.</h2><p class="hc-approved-lead">From websites and visual branding to video editing, motion graphics and AI-powered tools — I work with businesses and personal brands online, with a personal approach to every project.</p>
+<div class="hc-approved-panel"><p class="hc-approved-eyebrow">HASEEB CRAFTS · CREATIVE STUDIO</p><h1>Web &amp; <em>Motion Design.</em></h1><h2>Hi, I’m Abdul Haseeb.</h2><p class="hc-approved-lead">Websites, branding, motion graphics and AI tools for businesses and personal brands — built personally, start to finish.</p>
 <p class="hc-approved-tags"><span>Web Development</span><span>Graphic Design</span><span>Video Editing</span><span>Motion Graphics</span><span>AI &amp; Automation</span></p>
-<a class="hc-order-button" href="https://wa.me/923144405930?text=Hi%20Haseeb%20Crafts%21%20I%27d%20like%20to%20discuss%20a%20project.%20Please%20share%20details%20about%20your%20services%20and%20pricing." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.3 7.6L4 20l.8-4.1A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 8c-.6 0-1 .5-1 1.2 0 2.6 3.1 5.7 5.7 5.7.7 0 1.2-.4 1.2-1l-2-1.2-.8.8a6 6 0 0 1-2.6-2.6l.8-.8L9 8Z"/></svg><span>Start Your Project</span></a><p class="hc-approved-note">Direct WhatsApp enquiry · Discuss any service</p><ul class="hc-hero-proof"><li>74 websites in the portfolio collection</li><li>Rawalpindi, Pakistan · working online</li><li>Direct with Abdul Haseeb</li></ul><p class="hc-hero-urdu" lang="ur">Website, branding, video ya AI automation chahiye? Apna idea bhejein — scope, timeline aur quote project ke hisaab se pehle agree hota hai.</p><div class="hc-approved-tools"><p class="hc-approved-eyebrow">EXPLORE THE STUDIO</p><h2>Try our digital tools.</h2><p>Discover interactive demos and useful tools by Haseeb Crafts.</p><a class="hc-approved-try" href="/try-it-live.html">Try It Live</a></div></div></section><section class="hc-what-section" aria-labelledby="hc-what-heading"><div class="hc-what-wrap"><div class="hc-what-grid"><div class="hc-what-main"><p class="hc-what-kicker">WHAT I DO</p><h2 id="hc-what-heading">Websites, Branding &amp; Motion — with a <em>personal</em> approach.</h2><p class="hc-what-desc">A design and development partner who blends creativity, strategy and modern tools to turn ideas into impactful digital experiences.</p><div class="hc-what-cards"><article class="hc-what-card"><span class="hc-what-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><div><h3>Web Development</h3><p>Custom, responsive websites that look great and work seamlessly.</p></div></article><article class="hc-what-card"><span class="hc-what-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6"/></svg></span><div><h3>Graphic Design</h3><p>Distinctive visual identities and designs that make an impact.</p></div></article><article class="hc-what-card"><span class="hc-what-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 21 12 5 20.5Z"/></svg></span><div><h3>Video &amp; Motion</h3><p>Engaging edits and motion visuals that bring your story to life.</p></div></article></div></div><aside class="hc-what-personal" aria-label="Our approach"><svg class="hc-what-wave" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#b5d1ae" d="M0 300V268Q90 185 180 211T400 100V300Z"/><path fill="#78ad83" d="M0 300V290Q110 243 193 250T400 149V300Z"/><path fill="#347b50" d="M0 300Q150 289 230 245T400 208V300Z"/></svg><div class="hc-what-personal-copy"><span aria-hidden="true">✦</span><p>with a <em>personal</em> approach to every project.</p></div></aside></div><div class="hc-what-actions"><a href="/work/">View my portfolio </a><a href="https://wa.me/923144405930?text=Hi%20Haseeb%20Crafts%21%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Start your project </a></div><div class="hc-what-chips" aria-label="Explore our services"><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span>Web Development</span></a><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6"/></svg><span>Graphic Design</span></a><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 21 12 5 20.5Z"/></svg><span>Video &amp; Motion</span></a><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10ZM20 2v4m-2-2h4"/></svg><span>AI &amp; Automation</span></a></div></div></section><section class="h3-in" aria-label="A quick introduction"><div class="h3-in-st"><div class="h3-in-lab">A quick introduction <svg viewbox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14c8-6 20-4 24 4s-4 16-12 12-3-14 6-12 9 12 12 16"></path><path d="M34 40l6-1-1-6"></path></svg></div>
+<a class="hc-order-button" href="https://wa.me/923144405930?text=Hi%20Haseeb%20Crafts%21%20I%27d%20like%20to%20discuss%20a%20project.%20Please%20share%20details%20about%20your%20services%20and%20pricing." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.3 7.6L4 20l.8-4.1A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M9 8c-.6 0-1 .5-1 1.2 0 2.6 3.1 5.7 5.7 5.7.7 0 1.2-.4 1.2-1l-2-1.2-.8.8a6 6 0 0 1-2.6-2.6l.8-.8L9 8Z"/></svg><span>Start Your Project</span></a><a class="hc-card-view" href="/work/">View my portfolio</a><p class="hc-approved-note">Direct WhatsApp enquiry · Discuss any service</p><ul class="hc-hero-proof"><li>74 websites</li><li>Rawalpindi · working online</li><li>Direct with Abdul Haseeb</li></ul><p class="hc-hero-urdu" lang="ur">Website, branding, video ya AI automation chahiye? Apna idea bhejein — scope, timeline aur quote project ke hisaab se pehle agree hota hai.</p><div class="hc-approved-tools"><p class="hc-approved-eyebrow">EXPLORE THE STUDIO</p><h2>Try our digital tools.</h2><p>Discover interactive demos and useful tools by Haseeb Crafts.</p><a class="hc-approved-try" href="/try-it-live.html">Try It Live</a></div></div></section><section class="hc-what-section" aria-labelledby="hc-what-heading"><div class="hc-what-wrap"><div class="hc-what-grid"><div class="hc-what-main"><p class="hc-what-kicker">WHAT I DO</p><h2 id="hc-what-heading">Websites, Branding &amp; Motion — with a <em>personal</em> approach.</h2><p class="hc-what-desc">A design and development partner who blends creativity, strategy and modern tools to turn ideas into impactful digital experiences.</p><div class="hc-what-cards"><article class="hc-what-card"><span class="hc-what-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><div><h3>Web Development</h3><p>Custom, responsive websites that look great and work seamlessly.</p></div></article><article class="hc-what-card"><span class="hc-what-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6"/></svg></span><div><h3>Graphic Design</h3><p>Distinctive visual identities and designs that make an impact.</p></div></article><article class="hc-what-card"><span class="hc-what-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 21 12 5 20.5Z"/></svg></span><div><h3>Video &amp; Motion</h3><p>Engaging edits and motion visuals that bring your story to life.</p></div></article></div></div><aside class="hc-what-personal" aria-label="Our approach"><svg class="hc-what-wave" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path fill="#b5d1ae" d="M0 300V268Q90 185 180 211T400 100V300Z"/><path fill="#78ad83" d="M0 300V290Q110 243 193 250T400 149V300Z"/><path fill="#347b50" d="M0 300Q150 289 230 245T400 208V300Z"/></svg><div class="hc-what-personal-copy"><span aria-hidden="true">✦</span><p>with a <em>personal</em> approach to every project.</p></div></aside></div><div class="hc-what-actions"><a href="/work/">View my portfolio </a><a href="https://wa.me/923144405930?text=Hi%20Haseeb%20Crafts%21%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer">Start your project </a></div><div class="hc-what-chips" aria-label="Explore our services"><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg><span>Web Development</span></a><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8l10-6ZM2 12l10 6 10-6M2 16l10 6 10-6"/></svg><span>Graphic Design</span></a><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 21 12 5 20.5Z"/></svg><span>Video &amp; Motion</span></a><a href="/services/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10ZM20 2v4m-2-2h4"/></svg><span>AI &amp; Automation</span></a></div></div></section><section class="h3-in" aria-label="A quick introduction"><div class="h3-in-st"><div class="h3-in-lab">A quick introduction <svg viewbox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14c8-6 20-4 24 4s-4 16-12 12-3-14 6-12 9 12 12 16"></path><path d="M34 40l6-1-1-6"></path></svg></div>
 <div class="h3-vf intro-poster-frame"><picture class="hc-responsive-picture"><source type="image/avif" srcset="/assets/6cbe5adb322a121b-400.avif 400w, /assets/6cbe5adb322a121b-600.avif 600w, /assets/6cbe5adb322a121b-800.avif 800w, /assets/6cbe5adb322a121b-1456.avif 1456w" sizes="auto, (max-width: 760px) 72vw, 340px"><img class="intro-poster" src="/assets/6cbe5adb322a121b-800.webp" srcset="/assets/6cbe5adb322a121b-400.webp 400w, /assets/6cbe5adb322a121b-800.webp 800w, /assets/6cbe5adb322a121b.webp 1456w" sizes="auto, (max-width: 760px) 72vw, 340px" alt="Haseeb Crafts quick introduction poster introducing Abdul Haseeb and services including web development, motion graphics, video editing, graphic design, AI solutions and Chrome extensions" width="1456" height="820" loading="lazy" decoding="async"></picture><span class="intro-poster-tag" aria-hidden="true">HASEEB CRAFTS · INTRODUCTION</span></div></div></section><section class="h3-ab dark" id="about3"><div class="h3-ab-g"><div class="h3-ab-t"><p class="k3">ABOUT ME</p><h2>Abdul<br>Haseeb</h2><p>I’m Abdul Haseeb, the creator behind Haseeb Crafts, an independent creative studio based in Rawalpindi, Pakistan. I design responsive websites, create motion graphics, edit videos and build practical digital tools—from WordPress and browser extensions to web apps and AI-assisted workflows. You work directly with me from the first conversation to the final files.</p><p style="margin-top:22px"><a class="btn btn-light" href="/about/"><span class="btn-label">More about me</span></a></p></div>
 <div class="h3-ab-ph"><picture class="hc-responsive-picture"><source type="image/avif" srcset="/assets/05e6c19fabc7ea7d-400.avif 400w, /assets/05e6c19fabc7ea7d-600.avif 600w, /assets/05e6c19fabc7ea7d-700.avif 700w, /assets/05e6c19fabc7ea7d-800.avif 800w, /assets/05e6c19fabc7ea7d-1100.avif 1100w" sizes="auto, (max-width: 980px) 90vw, 550px"><img alt="Haseeb in sunglasses and a grey sweatshirt, looking off to the left with one arm resting on his knee" width="1100" height="1100" decoding="async" src="/assets/05e6c19fabc7ea7d-800.webp" srcset="/assets/05e6c19fabc7ea7d-400.webp 400w, /assets/05e6c19fabc7ea7d-800.webp 800w, /assets/05e6c19fabc7ea7d.webp 1100w" sizes="(max-width: 980px) 90vw, 550px" loading="lazy"></picture></div>
 <div class="h3-foc"><small>WHAT I FOCUS ON</small><ul><li>WEBSITES &amp; WORDPRESS</li><li>MOTION GRAPHICS</li><li>VIDEO EDITING</li><li>BRANDING &amp; IDENTITY</li></ul></div></div></section><section class="hc-sc-section" id="sv-home" aria-label="Haseeb Crafts services carousel">
