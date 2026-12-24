@@ -1,0 +1,58 @@
+/* Homepage Selected Live Websites — coverflow carousel, portrait image cards
+   (reference style: full image, bottom gradient, white title, glass button).
+   Desktop: 5 cards visible, center largest/raised. Mobile: center + peeking sides.
+   Only active when JS adds .hc-cf-on; without JS the original grid shows. */
+.hc-cf-on{overflow-x:clip}
+.hc-live-work .hc-lw-head{text-align:center;margin-left:auto;margin-right:auto}
+.hc-live-work .hc-lw-sub{margin-left:auto;margin-right:auto}
+.hc-cf-on .hc-lw-grid{position:relative;display:block;max-width:1520px;height:545px;margin:14px auto 0;overflow:visible;perspective:1400px}
+.hc-cf-on .hc-lw-card{position:absolute;left:50%;top:10px;width:min(365px,84vw);height:505px;margin-left:calc(min(365px,84vw)/-2);border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#14532d,#051f20 70%);box-shadow:0 30px 55px -24px rgba(10,34,32,.5);transition:transform .65s cubic-bezier(.22,.8,.28,1),opacity .65s,filter .65s;will-change:transform;cursor:pointer;text-decoration:none}
+.hc-cf-on .hc-lw-card:hover{transform:none}
+.hc-cf-on .hc-lw-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;aspect-ratio:auto}
+.hc-cf-on .hc-lw-card img.hc-img-failed{display:none}
+.hc-cf-on .hc-lw-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,31,32,0) 38%,rgba(5,31,32,.38) 62%,rgba(4,26,24,.88) 100%);pointer-events:none}
+.hc-cf-on .hc-lw-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:22px 22px 20px;background:none;color:#fff;text-align:left}
+.hc-cf-on .hc-lw-copy small{order:1;color:#cdeeda;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hc-cf-on .hc-lw-copy strong{order:2;color:#fff;font-size:1.55rem;line-height:1.12;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.hc-cf-on .hc-lw-copy>span{order:3;color:rgba(255,255,255,.88);font-size:.92rem;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.hc-cf-on .hc-lw-copy b{order:4;align-self:stretch;display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding:13px 18px;border-radius:14px;background:rgba(10,40,38,.42);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:.98rem;font-weight:700}
+.hc-cf-on .hc-lw-copy b span{font-size:1.25rem;line-height:1}
+.hc-cf-on .hc-lw-card{filter:saturate(.88) brightness(.94)}
+.hc-cf-on .hc-lw-card.is-center{filter:none;box-shadow:0 48px 90px -26px rgba(10,34,32,.65)}
+.hc-cf-controls{display:none}
+.hc-cf-on .hc-cf-controls{display:flex;justify-content:center;align-items:center;gap:10px;margin:20px auto 0;flex-wrap:wrap}
+.hc-cf-controls button,.hc-cf-count{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid #c9dccd;background:#fff;color:#173c2b;font:700 .95rem Manrope,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 18px -10px rgba(10,34,32,.35)}
+.hc-cf-controls button:hover{background:#eef6ec;border-color:#9fc4a8}
+.hc-cf-count{cursor:default;min-width:96px;letter-spacing:.06em}
+.hc-cf-on .hc-lw-more{text-align:center;margin-top:22px}
+/* Desktop coverflow overlap (Abdul reference): center front/largest, side
+   cards behind it partially hidden, outer cards further behind near edges.
+   Offsets (JS): ±1 at .65W scale .92 (~35% hidden), ±2 at 1.25W scale .82.
+   Visual span = 2*(1.25W + .41W) = 3.32W, fluid to fill viewport width. */
+@media(min-width:1025px){
+  .hc-cf-on .hc-lw-grid{--hc-stage:min(100vw,2000px);--hc-card-w:min(550px,calc((var(--hc-stage) - 44px)/3.32));width:var(--hc-stage);max-width:none;margin-left:calc(50% - var(--hc-stage)/2);margin-right:calc(50% - var(--hc-stage)/2);height:calc(var(--hc-card-w)*1.30 + 44px)}
+  .hc-cf-on .hc-lw-card{width:var(--hc-card-w);height:calc(var(--hc-card-w)*1.30);margin-left:calc(var(--hc-card-w)/-2)}
+  .hc-cf-on .hc-lw-copy{padding:20px 20px 18px}
+  .hc-cf-on .hc-lw-copy small{font-size:clamp(.64rem,.62vw,.75rem)}
+  .hc-cf-on .hc-lw-copy strong{font-size:clamp(1.05rem,1.32vw,1.6rem)}
+  .hc-cf-on .hc-lw-copy>span{font-size:clamp(.8rem,.8vw,.95rem);overflow-wrap:anywhere}
+  .hc-cf-on .hc-lw-copy b{padding:12px 16px;font-size:clamp(.88rem,.85vw,1rem)}
+}
+@media(max-width:1024px){
+  .hc-cf-on .hc-lw-grid{height:min(630px,calc(46vw*1.30 + 44px));max-width:100%}
+  .hc-cf-on .hc-lw-card{width:min(450px,46vw);height:calc(min(450px,46vw)*1.30);margin-left:calc(min(450px,46vw)/-2)}
+}
+@media(max-width:560px){
+  .hc-cf-on .hc-lw-grid{height:calc(min(330px,72vw)*1.30 + 44px)}
+  .hc-cf-on .hc-lw-card{width:min(330px,72vw);height:calc(min(330px,72vw)*1.30);margin-left:calc(min(330px,72vw)/-2)}
+  .hc-cf-on .hc-lw-copy strong{font-size:1.35rem}
+  .hc-cf-controls button,.hc-cf-count{min-height:44px;padding:9px 17px;font-size:.9rem}
+  .hc-cf-count{min-width:84px}
+}
+@media(prefers-reduced-motion:reduce){.hc-cf-on .hc-lw-card{transition:none}}
+/* Lazy data-src images: audit-fixes marks src-less imgs is-no-preview before
+   the carousel loads them — in carousel mode the gradient card + title is
+   the fallback, and a loaded image must always show. */
+.hc-cf-on .hc-lw-card.is-no-preview::before{display:none}
+.hc-cf-on .hc-lw-card.is-no-preview img{display:block}
+.hc-cf-on .hc-lw-card.is-no-preview img.hc-img-failed{display:none}
