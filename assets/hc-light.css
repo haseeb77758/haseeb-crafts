@@ -174,3 +174,18 @@ body.hcl .hcb-blog-hero h1{text-shadow:0 2px 22px rgba(5,31,32,.55)}
 body.hcl .hcb-blog-hero .hcb-intro-light,body.hcl .hcb-blog-hero .hcb-eyebrow-light,body.hcl .hcb-blog-hero .hcb-hero-stats{text-shadow:0 1px 12px rgba(5,31,32,.65)}
 body.hcl .hcb-blog-hero .hcb-btn-ghost{background:rgba(5,31,32,.38)}
 body.hcl .hcb-blog-hero .hcb-btn-ghost:hover{background:rgba(5,31,32,.52)}
+
+/* visual/UX fixes 2026-12-26: blog horizontal overflow (sidebar/row min-content) */
+body.hcl{overflow-x:clip}
+body.hcl .hcb-list,body.hcl .hcb-grid,body.hcl .hcl-side,body.hcl .hcl-row{min-width:0}
+body.hcl .hcl-row{grid-column:1/-1;width:auto;max-width:1240px;margin-inline:18px}
+body.hcl .hcl-box{min-width:0;overflow-wrap:break-word}
+body.hcl .hcl-pop a,body.hcl .hcl-pop span,body.hcl .hcl-pop b{min-width:0;overflow-wrap:break-word}
+body.hcl .hcl-cats{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.hcl .hcl-insta{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:640px){
+ body.hcl .hcl-cats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.hcl .hcl-row{margin-inline:12px}
+ body.hcl .hcb-wrap{width:calc(100% - 24px)}
+}
+body.hcl .hcl-socials{flex-wrap:wrap;row-gap:6px}

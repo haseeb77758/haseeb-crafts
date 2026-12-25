@@ -239,3 +239,30 @@ body.hc-uni .hc-approved-panel .hc-order-button,body.hc-uni .hc-profile-panel .h
 body.hc-uni.hc-uni.hc-uni.hc-uni.hc-uni.hc-uni .hc-card-view{display:flex!important;width:100%!important;min-height:62px!important;align-items:center!important;justify-content:center!important;margin-top:12px!important;padding:14px 28px!important;background:rgba(217,243,213,.35)!important;color:#103e30!important;border:1.5px solid rgba(32,90,58,.55)!important;box-shadow:0 8px 20px rgba(16,62,48,.12),inset 0 1px 0 rgba(255,255,255,.6)!important;font-size:16px!important}
 body.hc-uni.hc-uni.hc-uni.hc-uni.hc-uni.hc-uni .hc-card-view:hover{background:rgba(217,243,213,.65)!important;border-color:#24694B!important}
 @media(max-width:640px){body.hc-uni .hc-approved-panel .hc-order-button,body.hc-uni.hc-uni.hc-uni.hc-uni.hc-uni.hc-uni .hc-card-view{min-height:56px!important}}
+
+/* ---------- visual/UX fixes 2026-12-26 (local preview) ---------- */
+body.hc-uni{overflow-x:clip}
+body.hc-uni .hd{max-width:100vw;box-sizing:border-box}
+body.hc-uni .hc-nav-actions{min-width:0}
+body.hc-uni .menu{max-width:100vw;box-sizing:border-box}
+body.hc-uni .menu a small{flex:none;white-space:nowrap}
+body.hc-uni .menu-note{overflow-wrap:break-word}
+@media(max-width:640px){
+ body.hc-uni .menu{padding:84px 22px 28px}
+ body.hc-uni .menu a{font-size:clamp(1.5rem,7.6vw,2.1rem);gap:12px;padding:12px 0}
+ body.hc-uni .menu-x{top:14px;right:14px;width:44px;height:44px;z-index:2}
+ body.hc-uni .section{padding-block:38px}
+ body.hc-uni .hc-geo{padding:36px 20px}
+ body.hc-uni .hc-related-seo{padding:32px 0}
+}
+@media(max-width:1024px) and (min-width:641px){
+ body.hc-uni .section{padding-block:52px}
+}
+@media(max-width:480px){
+ body.hc-uni .hd{padding-inline:10px;gap:8px}
+ body.hc-uni .hd-logo{width:50px;height:50px}
+ body.hc-uni .hc-nav-actions{gap:6px}
+ body.hc-uni .hc-nav-start{padding:0 11px;font-size:.74rem;height:42px}
+ body.hc-uni .hd-pill{height:42px;padding:5px 10px 5px 5px;gap:7px;font-size:.8rem}
+ body.hc-uni .hd-pill img{width:30px;height:30px}
+}

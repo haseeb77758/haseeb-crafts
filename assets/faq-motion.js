@@ -23,7 +23,8 @@ const css=document.createElement('style');css.textContent=`
 .hc-faq-wall{display:block;box-sizing:border-box}
 .hc-faq-list{position:absolute;inset:20px;padding:6px 12px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9bb8a0 transparent;opacity:0;visibility:hidden;pointer-events:none}
 .hc-faq-list>details{overflow:hidden!important;box-sizing:border-box;width:100%;transform:none!important}
-.hc-faq-list>details>summary{white-space:normal;overflow-wrap:anywhere}
+.hc-faq-list>details>summary{white-space:normal;overflow-wrap:break-word}
+.hc-faq-list>details>summary::before{flex:none;white-space:nowrap;overflow-wrap:normal}
 .hc-faq-list>details .ans,.hc-faq-list>details p{overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
 .hc-faq-wall.is-ready .hc-faq-list{opacity:1;visibility:visible;pointer-events:auto}
 .hc-faq-wall.is-ready:before,.hc-faq-wall.is-ready:after{display:none}
