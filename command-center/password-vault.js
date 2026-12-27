@@ -33,21 +33,25 @@ async function decryptJSON(blob, pass) {
 async function fetchBlob() {
   const r = await fetch(cfg().url + "/storage/v1/object/hc-private-files/" + path(),
     { cache: "no-store", headers: { apikey: cfg().publishableKey, Authorization: "Bearer " + token } });
-  if (r.status === 404 || r.status === 400) return null;
+  if (r.status === 404 || r.status === 400) {
+    const err = await r.json().catch(() => ({}));
+    if (err.code === "NoSuchKey" || /^object not found$/i.test(err.message || "")) return null;
+  }
   if (!r.ok) throw Error("Vault load nahi hua (" + r.status + ")");
   return r.json();
 }
-async function saveBlob() {
+async function saveBlob(createOnly = false) {
   const blob = await encryptJSON({ entries });
   const r = await fetch(cfg().url + "/storage/v1/object/hc-private-files/" + path(), {
     method: "POST", cache: "no-store",
     headers: { apikey: cfg().publishableKey, Authorization: "Bearer " + token,
-      "Content-Type": "application/json", "x-upsert": "true" },
+      "Content-Type": "application/json", "x-upsert": createOnly ? "false" : "true" },
     body: JSON.stringify(blob) });
   if (!r.ok) { let m = ""; try { m = (await r.json()).message || "" } catch {} throw Error(m || "Save nahi hua (" + r.status + ")"); }
   blobExists = true;
 }
 function lock() {
+  $("vault-form").reset(); $("vault-search").value = ""; $("vault-form-title").textContent = "Add password";
   key = null; entries = []; editingId = null;
   $("vault-main").hidden = true; $("vault-lock").hidden = false;
   $("vault-pass").value = ""; $("vault-list").replaceChildren(); msg("Vault lock ho gaya.");
@@ -71,8 +75,8 @@ function render() {
     copy.onclick = async () => { try { await navigator.clipboard.writeText(e.password); msg(e.site + " ka password copy ho gaya."); } catch { msg("Copy nahi hua, Show karke manually copy karo."); } };
     const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit";
     edit.onclick = () => { editingId = e.id; const f = $("vault-form");
-      f.site.value = e.site; f.username.value = e.username; f.password.value = e.password; f.notes.value = e.notes || "";
-      $("vault-form-title").textContent = "Edit password — " + e.site; f.site.focus(); };
+      f.elements.namedItem("site").value = e.site; f.elements.namedItem("username").value = e.username; f.elements.namedItem("password").value = e.password; f.elements.namedItem("notes").value = e.notes || "";
+      $("vault-form-title").textContent = "Edit password — " + e.site; f.elements.namedItem("site").focus(); };
     const del = document.createElement("button"); del.type = "button"; del.textContent = "Delete";
     del.onclick = async () => { if (!confirm(e.site + " ka password delete kar dun?")) return;
       entries = entries.filter(x => x.id !== e.id);
@@ -90,7 +94,7 @@ async function unlock() {
     if (!blob) {
       salt = crypto.getRandomValues(new Uint8Array(16));
       key = await derive(pass, salt); entries = [];
-      await saveBlob();
+      await saveBlob(true);
       msg("Naya vault ban gaya. Master passphrase yaad rakhna — bhool gaye to passwords wapas nahi milenge.");
     } else {
       blobExists = true;
@@ -118,8 +122,8 @@ function init() {
   $("vault-form").addEventListener("submit", async e => {
     e.preventDefault(); if (!key) { msg("Pehle vault unlock karo."); return; }
     const f = e.target;
-    const entry = { id: editingId || Date.now().toString(36), site: f.site.value.trim(),
-      username: f.username.value.trim(), password: f.password.value, notes: f.notes.value.trim() };
+    const entry = { id: editingId || Date.now().toString(36), site: f.elements.namedItem("site").value.trim(),
+      username: f.elements.namedItem("username").value.trim(), password: f.elements.namedItem("password").value, notes: f.elements.namedItem("notes").value.trim() };
     if (editingId) entries = entries.map(x => x.id === editingId ? entry : x); else entries.unshift(entry);
     try { await saveBlob(); editingId = null; f.reset(); $("vault-form-title").textContent = "Add password";
       render(); msg(entry.site + " save ho gaya (encrypted)."); }
@@ -127,6 +131,6 @@ function init() {
   });
 }
 window.addEventListener("hc-admin-session", e => { token = e.detail?.token || ""; userId = e.detail?.userId || ""; });
-window.addEventListener("hc-admin-signout", () => { token = ""; userId = ""; if (key) lock(); });
+window.addEventListener("hc-admin-signout", () => { token = ""; userId = ""; lock(); });
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
