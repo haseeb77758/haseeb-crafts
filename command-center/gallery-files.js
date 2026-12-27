@@ -10,6 +10,7 @@ const msg=t=>{const el=$("files-message");if(el)el.textContent=t};
 async function api(path,options={}){const r=await fetch(cfg().url+path,{...options,cache:"no-store",
   headers:{apikey:cfg().publishableKey,Authorization:"Bearer "+token,...(options.headers||{})}});
   if(!r.ok){let m="";try{const b=await r.json();m=b.message||b.msg||""}catch{}throw Error(m||"Request failed ("+r.status+")")}
+  if(options.method==="DELETE")return null;
   return r.status===204?null:r.json()}
 const esc=s=>String(s??"");
 function render(){const grid=$("files-grid");if(!grid)return;grid.replaceChildren();
@@ -37,7 +38,8 @@ async function load(){if(!token)return;
   rows=await api("/rest/v1/hc_private_files?select=id,name,category,storage_path,mime_type,size_bytes,created_at&order=created_at.desc&limit=500");
   render()}
 async function upload(files){if(!token||!userId){msg("Pehle login karo.");return}
-  for(const f of files){if(f.size>50*1024*1024){msg(f.name+" 50 MB se bari hai, skip kar di.");continue}
+  const errors=[];
+  for(const f of files){if(f.size>50*1024*1024){errors.push(f.name+" 50 MB se bari hai, skip kar di.");continue}
     const safe=f.name.replace(/[^\w.\- ]+/g,"_").slice(0,180);
     const path=userId+"/"+Date.now()+"-"+safe;
     try{msg("Upload ho rahi hai: "+f.name);
@@ -47,8 +49,9 @@ async function upload(files){if(!token||!userId){msg("Pehle login karo.");return
       await api("/rest/v1/hc_private_files",{method:"POST",
         headers:{"Content-Type":"application/json",Prefer:"return=representation"},
         body:JSON.stringify({name:f.name,category,storage_path:path,mime_type:f.type,size_bytes:f.size})});
-    }catch(e){msg(f.name+": "+e.message)}}
-  await load();msg("Files add ho gayin.")}
+    }catch(e){errors.push(f.name+": "+e.message)}}
+  try{await load()}catch(e){errors.push(e.message)}
+  msg(errors.length?errors.join(" · "):"Files add ho gayin.")}
 window.addEventListener("hc-admin-session",e=>{token=e.detail?.token||"";userId=e.detail?.userId||"";load().catch(err=>msg(err.message))});
 window.addEventListener("hc-admin-signout",()=>{token="";userId="";rows=[];render()});
 const init=()=>{
@@ -56,7 +59,7 @@ const init=()=>{
   drop.addEventListener("click",()=>pick.click());
   ["dragover","dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();
     if(ev==="drop")upload(e.dataTransfer.files)}));
-  pick.addEventListener("change",()=>upload(pick.files));
+  pick.addEventListener("change",async()=>{try{await upload(Array.from(pick.files))}finally{pick.value=""}});
   $("files-search")?.addEventListener("input",render);
   $("files-refresh")?.addEventListener("click",()=>load().catch(e=>msg(e.message)))};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
