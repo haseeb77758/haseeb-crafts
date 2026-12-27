@@ -13,27 +13,60 @@ async function api(path,options={}){const r=await fetch(cfg().url+path,{...optio
   if(options.method==="DELETE")return null;
   return r.status===204?null:r.json()}
 const esc=s=>String(s??"");
+async function downloadBackup(row,button){
+  const owner=userId;
+  if(!owner||!token||!row.storage_path.startsWith(owner+"/"))return msg("Please sign in again.");
+  button.disabled=true;
+  button.textContent="Downloading…";
+  msg("Downloading "+row.name);
+  try{
+    const path=row.storage_path.split("/").map(encodeURIComponent).join("/");
+    const response=await fetch(cfg().url+"/storage/v1/object/authenticated/hc-private-files/"+path,{
+      cache:"no-store",redirect:"error",
+      headers:{apikey:cfg().publishableKey,Authorization:"Bearer "+token}
+    });
+    if(response.status!==200)throw Error("Download failed ("+response.status+").");
+    const file=await response.blob();
+    if(file.size!==Number(row.size_bytes))throw Error("Incomplete download. Please retry.");
+    if(!token||owner!==userId)return;
+    const url=URL.createObjectURL(file.slice(0,file.size,"application/octet-stream"));
+    const link=document.createElement("a");
+    try{
+      link.href=url;
+      link.download=row.name;
+      document.body.append(link);
+      link.click();
+      msg("Download started: "+row.name);
+    }finally{
+      link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }
+  }catch(e){if(owner===userId)msg(row.name+": "+e.message)}
+  finally{button.disabled=false;button.textContent="Download"}
+}
 function render(){const grid=$("files-grid");if(!grid)return;grid.replaceChildren();
   const q=($("files-search")?.value||"").toLowerCase();
   const list=rows.filter(r=>r.name.toLowerCase().includes(q));
   $("files-count").textContent=list.length+" files · private";
   for(const r of list){const card=document.createElement("article");card.className="gallery-card";
     const body=document.createElement("div");body.className="gallery-card-body";
-    const h=document.createElement("h3");h.textContent=esc(r.name);
+    const h=document.createElement("h3");h.textContent=esc(r.name);h.title=h.textContent;h.style.overflowWrap="anywhere";
     const small=document.createElement("small");
-    small.textContent=esc(r.category)+" · "+Math.max(1,Math.round((r.size_bytes||0)/1024))+" KB · Private";
+    const size=Number(r.size_bytes).toLocaleString()+" bytes";
+    const saved=new Date(r.created_at).toLocaleString();
+    small.textContent=esc(r.category)+" · "+size+" · Private";
+    const stamp=document.createElement("small");
+    stamp.textContent="Backed up "+saved;
     const acts=document.createElement("div");acts.className="gallery-actions";
     const dl=document.createElement("button");dl.type="button";dl.textContent="Download";
-    dl.onclick=async()=>{try{const s=await api("/storage/v1/object/sign/hc-private-files/"+r.storage_path,
-      {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({expiresIn:300})});
-      window.open(cfg().url+"/storage/v1"+s.signedURL,"_blank","noopener")}catch(e){msg(e.message)}};
+    dl.onclick=()=>downloadBackup(r,dl);
     const del=document.createElement("button");del.type="button";del.textContent="Delete";
     del.onclick=async()=>{if(!confirm(r.name+" delete kar dun?"))return;
       try{await api("/storage/v1/object/hc-private-files",{method:"DELETE",
         headers:{"Content-Type":"application/json"},body:JSON.stringify({prefixes:[r.storage_path]})});
         await api("/rest/v1/hc_private_files?id=eq."+encodeURIComponent(r.id),{method:"DELETE"});
         await load();msg("File delete ho gayi.")}catch(e){msg(e.message)}};
-    acts.append(dl,del);body.append(h,small,acts);card.append(body);grid.append(card)}}
+    acts.append(dl,del);body.append(h,small,stamp,acts);card.append(body);grid.append(card)}}
 async function load(){if(!token)return;
   rows=await api("/rest/v1/hc_private_files?select=id,name,category,storage_path,mime_type,size_bytes,created_at&order=created_at.desc&limit=500");
   render()}
