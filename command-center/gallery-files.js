@@ -51,13 +51,13 @@ async function upload(files){if(!token||!userId){msg("Pehle login karo.");return
   await load();msg("Files add ho gayin.")}
 window.addEventListener("hc-admin-session",e=>{token=e.detail?.token||"";userId=e.detail?.userId||"";load().catch(err=>msg(err.message))});
 window.addEventListener("hc-admin-signout",()=>{token="";userId="";rows=[];render()});
-document.addEventListener("DOMContentLoaded",()=>{
+const init=()=>{
   const drop=$("files-drop"),pick=$("files-pick");if(!drop||!pick)return;
   drop.addEventListener("click",()=>pick.click());
   ["dragover","dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();
     if(ev==="drop")upload(e.dataTransfer.files)}));
   pick.addEventListener("change",()=>upload(pick.files));
   $("files-search")?.addEventListener("input",render);
-  $("files-refresh")?.addEventListener("click",()=>load().catch(e=>msg(e.message)));
-});
+  $("files-refresh")?.addEventListener("click",()=>load().catch(e=>msg(e.message)))};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
