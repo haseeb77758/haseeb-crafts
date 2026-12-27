@@ -68,7 +68,7 @@ function render(){const grid=$("files-grid");if(!grid)return;grid.replaceChildre
         await api("/rest/v1/hc_private_files?id=eq."+encodeURIComponent(r.id),{method:"DELETE"});
         await load();msg("File delete ho gayi.")}catch(e){msg(e.message)}};
     const move=document.createElement("button");move.type="button";move.textContent="Move";move.onclick=()=>folderDialog("Move file",r);
-    stamp.textContent=title(r.folder_id)+" · "+stamp.textContent;
+    stamp.style.overflowWrap="anywhere";stamp.textContent=(r.source_path?r.source_path+" · ":"")+title(r.folder_id)+" · "+stamp.textContent;
     acts.append(dl,move,del);body.append(h,small,stamp,acts);card.append(body);grid.append(card)}}
 let folders=[],active="all",generation=0;
 const folderAPI="/rest/v1/hc_file_folders",fileAPI="/rest/v1/hc_private_files";
@@ -113,7 +113,7 @@ async function load(){
   const version=++generation;
   const [groups,files]=await Promise.all([
     pages(folderAPI+"?select=id,name&order=name.asc,id.asc"),
-    pages(fileAPI+"?select=id,name,category,folder_id,storage_path,mime_type,size_bytes,created_at&order=created_at.desc,id.desc")
+    pages(fileAPI+"?select=id,name,category,source_path,folder_id,storage_path,mime_type,size_bytes,created_at&order=created_at.desc,id.desc")
   ]);
   if(version!==generation)return;
   folders=groups;rows=files;
@@ -191,6 +191,23 @@ function setupFolders(){
 </style>
 <div class="hc-bar"><strong>Project folders</strong><button type="button" id="hc-new">+ New folder</button></div>
 <div id="hc-folders"></div>
+<div class="hc-bar"><button type="button" id="hc-batch">Bulk import files</button><button type="button" id="hc-tree">Import folder</button>
+<input type="file" multiple hidden id="hc-many"><input type="file" multiple webkitdirectory hidden id="hc-directory"></div>
+<dialog id="hc-bulk" aria-label="Review import">
+<h3>Review project folders</h3>
+<select id="hc-mode" aria-label="Folder layout"><option value="multiple">Each subfolder is a project</option><option value="single">One project for the entire folder</option></select>
+<p id="hc-summary"></p><p class="small">Expand groups to exclude files. Check for private keys and sensitive files before upload. Max 50 MB per file.</p>
+<datalist id="hc-folder-options"></datalist><div id="hc-preview"></div><p id="hc-bulk-error" role="alert"></p>
+<div class="hc-bar"><button type="button" id="hc-back">Cancel</button><button type="button" id="hc-import">Upload files</button></div></dialog>
+<style>
+#hc-bulk{width:min(540px,94vw);max-height:88dvh;padding:20px;border:1px solid #bdd9ce;border-radius:17px;background:white;color:#103e30}
+#hc-bulk::backdrop{background:#051f2090}
+#hc-preview{max-height:42dvh;overflow:auto;padding:4px}
+#hc-preview>input,#hc-mode{width:100%;padding:10px;border:1px solid #bdd9ce;border-radius:8px;color:#103e30;background:white}
+#hc-preview summary{cursor:pointer;padding:8px 0 15px;overflow-wrap:anywhere}
+#hc-preview label{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}
+#hc-preview input[type=checkbox]{width:16px;height:16px;flex:none}
+</style>
 <div class="hc-bar"><strong id="hc-target"></strong><button type="button" id="hc-edit" hidden>Rename</button><button type="button" id="hc-remove" hidden>Delete empty folder</button></div>
 <dialog id="hc-dialog" aria-labelledby="hc-dialog-heading"><form id="hc-folder-form">
 <h3 id="hc-dialog-heading"></h3><p id="hc-dialog-info"></p>
@@ -208,30 +225,134 @@ function setupFolders(){
   };
   drawFolders();
 }
-async function upload(files){if(!token||!userId){msg("Pehle login karo.");return}
-  const errors=[],folder_id=active==="all"?null:active,owner=userId;
-  for(const f of files){if(owner!==userId)return;if(f.size>50*1024*1024){errors.push(f.name+" 50 MB se bari hai, skip kar di.");continue}
-    const safe=f.name.replace(/[^\w.\- ]+/g,"_").slice(0,180);
-    const path=userId+"/"+Date.now()+"-"+safe;
-    try{msg("Upload ho rahi hai: "+f.name);
-      await api("/storage/v1/object/hc-private-files/"+path,{method:"POST",
-        headers:{"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});
-      const category=f.type.startsWith("video/")?"Video":f.type.startsWith("image/")?"Image":(f.type.includes("pdf")||f.type.startsWith("text/")?"Document":"Other");
-      await api("/rest/v1/hc_private_files",{method:"POST",
-        headers:{"Content-Type":"application/json",Prefer:"return=representation"},
-        body:JSON.stringify({folder_id,name:f.name,category,storage_path:path,mime_type:f.type,size_bytes:f.size})});
-    }catch(e){errors.push(f.name+": "+e.message)}}
-  try{await load()}catch(e){errors.push(e.message)}
-  msg(errors.length?errors.join(" · "):"Files add ho gayin.")}
+let importing=false,sessionEpoch=0;
+const normalize=s=>s.trim().toLowerCase().replace(/[\s._-]+/g," ");
+const invalidFolder=s=>!s||s.length>80||/^[\s.]+$|[\x00-\x1f]/.test(s)||["all files","unfiled"].includes(s.toLowerCase());
+function planImport(files){
+  const dialog=$("hc-bulk"),root=$("hc-preview"),mode=$("hc-mode");
+  const groups=new Map();
+  const paths=files.map(f=>f.webkitRelativePath||f.name);
+  const known=[...folders.map(f=>f.name),"Addas Travels","Noon","Haseeb Crafts","TRT Packaging","Libaas by SH","WebNextOnline","Sohail Crafts","Timeora Watches"].sort((a,b)=>b.length-a.length);
+  function infer(path){
+    const parts=path.split("/");
+    if(parts.length>1){
+      const base=parts[0],child=parts[1];
+      return mode.value==="single"||parts.length===2?base:child;
+    }
+    const stem=normalize(path.replace(/\.[^.]+$/,""));
+    const match=known.find(n=>stem===normalize(n)||stem.startsWith(normalize(n)+" "));
+    if(match)return match;
+    const prefix=path.split(/__| - /);
+    return prefix.length>1?prefix[0].trim():"Unknown";
+  }
+  function renderPlan(){
+    root.replaceChildren();groups.clear();
+    files.forEach((file,i)=>{
+      const name=infer(paths[i])||"Unknown",key=name.toLowerCase();
+      if(!groups.has(key))groups.set(key,{name,items:[]});
+      groups.get(key).items.push(file);
+    });
+    $("hc-summary").textContent=files.length+" files · "+groups.size+" groups. Edit a name to change its destination.";
+    for(const group of groups.values()){
+      const section=document.createElement("details"),summary=document.createElement("summary");
+      summary.textContent=group.name+" · "+group.items.length+" files";
+      section.append(summary);
+      const input=document.createElement("input");
+      input.value=group.name;input.maxLength=80;input.required=true;input.setAttribute("aria-label","Destination for "+group.name);
+      input.setAttribute("list","hc-folder-options");
+      group.input=input;
+      root.append(input,section);
+      section.ontoggle=()=>{
+        if(!section.open||section.children.length>1)return;
+        for(const f of group.items){
+          const label=document.createElement("label"),check=document.createElement("input");
+          check.type="checkbox";check.checked=true;
+          label.append(check,document.createTextNode(f.webkitRelativePath||f.name));
+          section.append(label);
+        }
+      };
+      group.section=section;
+    }
+  }
+  mode.hidden=!files.some(f=>f.webkitRelativePath);
+  mode.value="multiple";mode.onchange=renderPlan;
+  $("hc-folder-options").replaceChildren(...folders.map(f=>new Option(f.name,f.name)));
+  $("hc-bulk-error").textContent="";
+  renderPlan();dialog.showModal();
+  dialog.onclose=()=>{root.replaceChildren();mode.onchange=null;$("hc-import").onclick=null;dialog.onclose=null};
+  $("hc-import").onclick=async()=>{
+    const plan=[];
+    for(const group of groups.values()){
+      const name=group.input.value.trim();
+      if(invalidFolder(name)){$("hc-bulk-error").textContent="Use a valid folder name (1–80 characters).";group.input.focus();return}
+      const checks=group.section.querySelectorAll("input");
+      group.items.forEach((file,i)=>{if(!checks[i]||checks[i].checked)plan.push({file,name})});
+    }
+    if(!plan.length){$("hc-bulk-error").textContent="Select at least one file.";return}
+    dialog.close();await upload(plan.map(x=>x.file),plan);
+  };
+}
+function importFiles(list,force=false){
+  if(importing){msg("An upload is already running.");return}
+  const files=Array.from(list);
+  if(!files.length||!userId)return;
+  if(force||(active==="all"&&files.length>1))planImport(files);
+  else return upload(files);
+}
+async function upload(files,plan=null){
+  if(importing||!token||!userId)return;
+  const errors=[],target=active==="all"?null:active,owner=userId,epoch=sessionEpoch;
+  const byName=new Map(folders.map(f=>[f.name.toLowerCase(),f.id]));
+  let completed=0;
+  importing=true;
+  try{
+    for(const [i,f] of files.entries()){
+      if(epoch!==sessionEpoch)return;
+      if(f.size>50*1024*1024){errors.push(f.name+" exceeds 50 MB");continue}
+      const safe=f.name.replace(/[^\w.\- ]+/g,"_").slice(0,150);
+      const path=owner+"/"+crypto.randomUUID()+"-"+safe;
+      try{
+        msg("Uploading "+(i+1)+" / "+files.length+" · "+f.name);
+        let folder_id=target;
+        if(plan){
+          const name=plan[i].name,key=name.toLowerCase();
+          if(!byName.has(key)){
+            const [saved]=await change(folderAPI,"POST",{name});
+            byName.set(key,saved.id);
+          }
+          folder_id=byName.get(key);
+        }
+        if(epoch!==sessionEpoch)return;
+        await api("/storage/v1/object/hc-private-files/"+path,{method:"POST",
+          headers:{"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});
+        if(epoch!==sessionEpoch)return;
+        const category=f.type.startsWith("video/")?"Video":f.type.startsWith("image/")?"Image":(f.type.includes("pdf")||f.type.startsWith("text/")?"Document":"Other");
+        await change(fileAPI,"POST",{folder_id,name:f.name,category,storage_path:path,source_path:f.webkitRelativePath||null,mime_type:f.type,size_bytes:f.size});
+        completed++;
+      }catch(e){errors.push(f.name+": "+e.message)}
+    }
+    if(epoch!==sessionEpoch)return;
+    active=plan?"all":target;
+    $("files-search").value="";
+    await load();
+    msg(completed+" / "+files.length+" uploaded. "+errors.join(" · "));
+  }catch(e){msg(e.message)}
+  finally{importing=false}
+}
 window.addEventListener("hc-admin-session",e=>{token=e.detail?.token||"";userId=e.detail?.userId||"";load().catch(err=>msg(err.message))});
-window.addEventListener("hc-admin-signout",()=>{token="";userId="";rows=[];folders=[];active="all";generation++;$("hc-dialog")?.close();msg("");render()});
+window.addEventListener("hc-admin-signout",()=>{token="";userId="";rows=[];folders=[];active="all";generation++;sessionEpoch++;$("hc-bulk")?.close();$("hc-dialog")?.close();msg("");render()});
 const init=()=>{
   const drop=$("files-drop"),pick=$("files-pick");if(!drop||!pick)return;
   setupFolders();
+  $("hc-back").onclick=()=>$("hc-bulk").close();
+  for(const [trigger,input] of [["hc-batch","hc-many"],["hc-tree","hc-directory"]]){
+    $(trigger).onclick=()=>$(input).click();
+    $(input).onchange=()=>{importFiles($(input).files,true);$(input).value=""};
+  }
   drop.addEventListener("click",()=>pick.click());
   ["dragover","dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();
-    if(ev==="drop")upload(e.dataTransfer.files)}));
-  pick.addEventListener("change",async()=>{try{await upload(Array.from(pick.files))}finally{pick.value=""}});
+    if(ev==="drop")importFiles(e.dataTransfer.files)}));
+  pick.addEventListener("change",async()=>{try{await importFiles(pick.files)}finally{pick.value=""}});
   $("files-search")?.addEventListener("input",render);
   $("files-refresh")?.addEventListener("click",()=>load().then(()=>msg("")).catch(e=>msg(e.message)))};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
