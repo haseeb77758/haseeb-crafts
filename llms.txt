@@ -2,7 +2,7 @@
 
 > Haseeb Crafts is an independent creative studio in Rawalpindi, Pakistan, led by Abdul Haseeb, a web developer and motion designer. Its official website is https://haseebcrafts.com/. Haseeb Crafts operates online/remotely from Pakistan for clients in Pakistan and worldwide; it has no customer-facing physical office or walk-in location. Consult the contact page for remote project inquiries.
 
-Last updated: 2026-12-27.
+Last updated: 2026-12-28.
 
 ## Entity summary
 - Name: Haseeb Crafts
@@ -52,6 +52,8 @@ The official founder identity is associated with haseebcrafts.com and https://gi
 - [Public website repository](https://github.com/haseeb77758/haseeb-crafts)
 
 ## Guides
+
+- [What Can AI Automation Actually Do for a Small Business in Pakistan?](https://haseebcrafts.com/blog/what-can-ai-automation-do-small-business-pakistan/): start with one repeated task — common questions, enquiry follow-up and routine drafts — with a person approving money and promises; pricing agreed per project.
 
 - [Does Your Small Business Need a Logo or a Full Brand Identity?](https://haseebcrafts.com/blog/logo-vs-brand-identity-small-business-pakistan/): a logo is one mark; a brand identity adds colours, fonts and layout rules — which a small business in Pakistan needs first; pricing agreed per project.
 
