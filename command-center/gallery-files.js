@@ -169,6 +169,62 @@ function folderDialog(mode,row){
   dialog.showModal();
   (moving?dest:name).focus();
 }
+function installCloudPanel(){
+  const wrap=document.createElement("div");
+  wrap.id="hc-cloud";
+  wrap.innerHTML=`
+    <style>
+    #hc-cloud{background:#f4fbf7;color:#103e30;border:1px solid #cce3d7;border-radius:16px;padding:16px;margin-bottom:18px;overflow-wrap:anywhere}
+    #hc-cloud header,#hc-cloud .cloud-row{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+    #hc-cloud .cloud-link{background:#103e30;color:#fff;border-radius:10px;font-weight:600;text-decoration:none;padding:10px 14px;font-size:14px}
+    #hc-cloud .cloud-row{border-bottom:1px solid #dbece2;padding:10px 0;font-size:13px}
+    #hc-cloud summary{cursor:pointer;font-weight:600}
+    #hc-cloud p{font-size:13px;color:#345d50;margin:10px 0}
+    #hc-cloud-list{max-height:320px;overflow:auto;padding-right:6px}
+    </style>
+    <div class="cloud-row"><strong>☁ &nbsp; TeraBox · My Cloud</strong>
+    <a class="cloud-link" href="https://www.terabox.com/main?category=all" target="_blank" rel="noopener noreferrer">Open TeraBox ↗</a></div>
+    <p>Manual backup · TeraBox opens separately. Automatic sync is off.</p>
+    <div id="hc-snapshot" hidden>
+      <div class="cloud-row"><span id="hc-remote-name"></span><button type="button" id="hc-copy-name">Copy folder name</button></div>
+      <p id="hc-inventory-info"></p>
+      <details><summary>Local project inventory</summary><div id="hc-cloud-list"></div></details>
+    </div>`;
+  $("files-gallery").prepend(wrap);
+  $("hc-copy-name").onclick=async()=>{
+    try{await navigator.clipboard.writeText($("hc-remote-name").textContent);msg("Folder name copied.")}
+    catch{msg("Select the folder name to copy it.")}
+  };
+  if(token)refreshCloud();
+}
+function resetCloud(){
+  if(!$("hc-snapshot"))return;
+  $("hc-snapshot").hidden=true;
+  for(const id of ["hc-remote-name","hc-inventory-info","hc-cloud-list"])$(id).replaceChildren();
+}
+async function refreshCloud(){
+  if(!$("hc-snapshot")||!userId||!token)return;
+  const id=userId,epoch=sessionEpoch;
+  try{
+    const [item]=await api("/rest/v1/hc_backup_inventory?select=projects,snapshot_date,pending_review,duplicates,remote_folder&limit=1");
+    if(!item||id!==userId||epoch!==sessionEpoch)return;
+    const groups=Object.entries(item.projects).sort(([a],[b])=>a.localeCompare(b));
+    let count=0,bytes=0;
+    const size=n=>n>=1073741824?(n/1073741824).toFixed(2)+" GiB":n>=1048576?(n/1048576).toFixed(1)+" MiB":Math.ceil(n/1024)+" KiB";
+    const list=$("hc-cloud-list");
+    list.replaceChildren();
+    for(const [name,[total,n]] of groups){
+      count+=total;bytes+=n;
+      const line=document.createElement("div"),label=document.createElement("span"),value=document.createElement("strong");
+      line.className="cloud-row";label.textContent=name;
+      value.textContent=total.toLocaleString()+" files · "+size(n);
+      line.append(label,value);list.append(line);
+    }
+    $("hc-remote-name").textContent=item.remote_folder;
+    $("hc-inventory-info").textContent="PC scan "+item.snapshot_date+" · "+count.toLocaleString()+" local files · "+size(bytes)+" · "+item.duplicates+" duplicates skipped · "+item.pending_review.toLocaleString()+" to review. Cloud copies unverified.";
+    $("hc-snapshot").hidden=false;
+  }catch{if(id===userId)resetCloud()}
+}
 function setupFolders(){
   const root=$("files-gallery");
   root.insertAdjacentHTML("afterbegin",`
@@ -339,11 +395,11 @@ async function upload(files,plan=null){
   }catch(e){msg(e.message)}
   finally{importing=false}
 }
-window.addEventListener("hc-admin-session",e=>{token=e.detail?.token||"";userId=e.detail?.userId||"";load().catch(err=>msg(err.message))});
-window.addEventListener("hc-admin-signout",()=>{token="";userId="";rows=[];folders=[];active="all";generation++;sessionEpoch++;$("hc-bulk")?.close();$("hc-dialog")?.close();msg("");render()});
+window.addEventListener("hc-admin-session",e=>{token=e.detail?.token||"";userId=e.detail?.userId||"";resetCloud();refreshCloud();load().catch(err=>msg(err.message))});
+window.addEventListener("hc-admin-signout",()=>{token="";userId="";rows=[];folders=[];active="all";generation++;sessionEpoch++;resetCloud();$("hc-bulk")?.close();$("hc-dialog")?.close();msg("");render()});
 const init=()=>{
   const drop=$("files-drop"),pick=$("files-pick");if(!drop||!pick)return;
-  setupFolders();
+  setupFolders();installCloudPanel();
   $("hc-back").onclick=()=>$("hc-bulk").close();
   for(const [trigger,input] of [["hc-batch","hc-many"],["hc-tree","hc-directory"]]){
     $(trigger).onclick=()=>$(input).click();
