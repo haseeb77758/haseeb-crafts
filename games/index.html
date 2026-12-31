@@ -28,8 +28,13 @@ h1:after,.cta:after{content:'';position:absolute;inset:0;background:linear-gradi
 @keyframes wing{to{transform:scaleY(.17) skewX(-8deg)}}
 dialog{background:#151617;color:white;border:1px solid #555;padding:32px;width:min(410px,90vw);line-height:1.6}dialog::backdrop{background:#000b}dialog button{color:#adff00}dialog a{display:block}
 @media(max-aspect-ratio:1/1){
-section{aspect-ratio:auto;height:max(100svh,760px)}header button:not(#menu){display:none}.logo{width:46vw}#menu{color:white}.unit{width:min(180vw,108svh,1090px);height:auto;aspect-ratio:1.6;left:50%;top:10%;margin-left:max(-90vw,-54svh,-545px)}.band{height:62%;top:9%}.bird{margin-top:17%;margin-left:3%}
-h1{width:min(66vw,360px);right:5%;bottom:22%}aside{top:auto;bottom:12%;font-size:14px;padding:10px 16px;left:6%;background:#181818e8}strong{font-size:17px;margin-bottom:4px}footer{bottom:3%;gap:0}.cta{font-size:14px;padding:15px 5vw}footer button{padding:4px}footer>*:first-child,footer>*:last-child{width:22%}}
+section{aspect-ratio:auto;height:100svh;min-height:680px;background:#070808}main{background:#070808}.soldier{clip-path:polygon(42% 14%,43% 8%,46% 3%,51% 1.6%,55% 3%,58% 10%,57% 18%,55% 23%,58% 25%,58% 29%,60% 33%,60% 40%,59% 45%,61% 48%,61% 53%,64.7% 65%,64% 67%,68% 76%,66% 78%,62% 68%,58% 66%,56% 58.5%,33.1% 73.5%,34% 74.5%,32% 72.5%,31.4% 65%,33% 58%,33% 44%,34% 35%,38% 24%,43% 20%)}header{top:2.2%}header button:not(#menu){display:none}.logo{width:52vw;max-width:230px}#menu{color:white}
+.unit,.band{inset:auto;width:168vw;height:auto;aspect-ratio:1.6;left:50%;top:7.5%;margin-left:-84vw}
+.bird{margin-top:12%;margin-left:2%}
+h1{width:min(78vw,340px);right:6%;top:47.5%;bottom:auto;mix-blend-mode:screen;mask-image:none}
+aside{top:auto;bottom:13.5%;left:6%;right:6%;font-size:14px;padding:12px 16px;background:#181818e8;border-radius:14px}strong{font-size:18px;margin-bottom:4px}
+footer{bottom:3.2%;left:5%;right:5%;gap:6px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+#play{color:#fff;font-size:13px;padding:8px 2px;white-space:nowrap}.cta{font-size:14px;padding:15px 20px;white-space:nowrap}footer button{padding:8px 2px;font-size:13px;white-space:nowrap}footer>*:first-child,footer>*:last-child{width:auto}footer>*:last-child{text-align:right}}
 @media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important;translate:none!important}}
 </style>
 <main><section><div class=band></div><div class=unit><div class="art soldier"></div></div>
