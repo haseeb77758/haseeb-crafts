@@ -94,3 +94,15 @@
     if (alive) requestAnimationFrame(tick); else cv.remove();
   })();
 })();
+
+/* Navbar one-line fix: keep all links on a single row on desktop. */
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `
+  @media(min-width:981px){
+    #hd .hd-nav ul{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:clamp(8px,.85vw,16px)!important}
+    #hd .hd-nav li{flex:none!important}
+    #hd .hd-nav a{white-space:nowrap!important;font-size:clamp(.6rem,.68vw,.74rem)!important;letter-spacing:.06em!important;padding:8px 1px!important}
+  }`;
+  document.head.appendChild(st);
+})();
